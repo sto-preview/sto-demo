@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форсаж Авто — Автотехцентр и восстановление шаровых SGR в Ново-Талицах (Иваново)</title>
+    <meta name="description" content="Автотехцентр Форсаж Авто (Ново-Талицы, ул. Радужная, с1). Ремонт авто любой сложности, восстановление шаровых опор на станке SGR, свой магазин запчастей, шиномонтаж. Запись: +7 (902) 242-50-12.">
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181c23;
+            --bg-card-hover: #1f242d;
+            --accent: #ff5500;
+            --accent-hover: #e04b00;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #2a303c;
+            --success: #10b981;
+            --tg: #24A1DE;
+            --wa: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 17, 21, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-phone {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .header-phone:hover {
+            color: var(--accent);
+        }
+
+        .badge-address {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .badge-address {
+                display: inline-block;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(255, 85, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-card);
+            border-color: var(--text-muted);
+        }
+
+        .btn-tg {
+            background-color: var(--tg);
+            color: #fff;
+        }
+
+        .btn-wa {
+            background-color: var(--wa);
+            color: #0b1a10;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 48px 0 56px;
+            background: radial-gradient(circle at top right, rgba(255, 85, 0, 0.12), transparent 55%);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 85, 0, 0.15);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 18px;
+            max-width: 850px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .stat-item span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        section {
+            padding: 48px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 680px;
+        }
+
+        /* Quiz / Calculator */
+        .quiz-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        .quiz-footer {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .quiz-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .alert-success {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            color: #a7f3d0;
+            font-weight: 600;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .service-card.featured {
+            border-color: rgba(255, 85, 0, 0.6);
+            background: linear-gradient(145deg, #1d1a18, var(--bg-card));
+        }
+
+        .service-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .service-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        /* Advantages */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .adv-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .adv-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .adv-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .adv-card p {
+            font-size: 0.93rem;
+            color: var(--text-muted);
+        }
+
+        /* Contacts & Map */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        @media (min-width: 820px) {
+            .contact-wrap {
+                grid-template-columns: 1fr 1.2fr;
+                padding: 32px;
+            }
+        }
+
+        .contact-list {
+            list-style: none;
+            margin: 18px 0 24px;
+        }
+
+        .contact-list li {
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .contact-list span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .map-frame {
+            width: 100%;
+            min-height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">Форсаж <span>Авто</span></a>
+            <span class="badge-address">с. Ново-Талицы, ул. Радужная, с1</span>
+            <div class="header-contacts">
+                <a href="tel:+79022425012" class="header-phone">+7 (902) 242-50-12</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок 1: Первый экран -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-tag">Автотехцентр • Магазин запчастей • Шиномонтаж</div>
+                <h1>Ремонт авто любой сложности и <span>восстановление шаровых опор SGR</span> в Ново-Талицах</h1>
+                <p class="hero-sub">
+                    Более 10 лет обслуживаем легковые иномарки, отечественные авто и коммерческий транспорт. Собственный магазин автозапчастей на месте и профессиональный станок SGR — экономия до 60% на ремонте подвески.
+                </p>
+                <div class="hero-actions">
+                    <a href="#calc" class="btn btn-primary">Рассчитать стоимость за 5 минут</a>
+                    <a href="https://wa.me/79022425012?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%20%D0%B2%20%D0%A4%D0%BE%D1%80%D1%81%D0%B0%D0%B6%20%D0%90%D0%B2%D1%82%D0%BE" target="_blank" rel="noopener" class="btn btn-wa">Написать в WhatsApp</a>
+                    <a href="https://t.me/+79022425012" target="_blank" rel="noopener" class="btn btn-tg">Написать в Telegram</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>10+ лет</strong>
+                        <span>опыта в ремонте автомобилей</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Технология SGR</strong>
+                        <span>восстановление шаровых на станке</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Свой склад</strong>
+                        <span>запчасти в наличии и под заказ</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Рейтинг 4.5 ★</strong>
+                        <span>на Яндекс.Картах по отзывам водителей</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 2: Форма быстрого расчета -->
+        <section id="calc">
+            <div class="container">
+                <div class="quiz-box">
+                    <h2 class="section-title">Узнайте точную стоимость ремонта и запчастей за 5 минут</h2>
+                    <p class="section-desc">Укажите марку машины и задачу — мастер посмотрит наличие деталей в нашем магазине и пришлет расчет.</p>
+
+                    <form id="calcForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="car">Марка, модель и год авто</label>
+                                <input type="text" id="car" class="form-control" placeholder="Например: Kia Rio 2017" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Что нужно сделать?</label>
+                                <select id="service" class="form-control">
+                                    <option value="Восстановление шаровых опор SGR">Восстановление шаровых опор (SGR)</option>
+                                    <option value="Диагностика и ремонт подвески">Диагностика и ремонт подвески</option>
+                                    <option value="Замена масла и плановое ТО">Замена масла и плановое ТО</option>
+                                    <option value="Шиномонтаж и балансировка">Шиномонтаж и балансировка</option>
+                                    <option value="Подбор автозапчастей">Подбор автозапчастей</option>
+                                    <option value="Другой ремонт">Другой ремонт (ДВС, КПП, тормоза)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact">Ваш телефон или Telegram</label>
+                                <input type="text" id="contact" class="form-control" placeholder="+7 (900) 000-00-00" required>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <span class="quiz-note">Озвучиваем точную смету до начала работ. Без навязанных услуг.</span>
+                            <button type="submit" class="btn btn-primary">Получить расчет стоимости</button>
+                        </div>
+                    </form>
+
+                    <div id="successMsg" class="alert-success">
+                        Заявка сформирована! Сейчас откроется чат с мастером «Форсаж Авто» для моментального ответа, или позвоните нам напрямую: +7 (902) 242-50-12.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 3: Популярные услуги и цены -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Популярные услуги и честные цены</h2>
+                <p class="section-desc">Обслуживаем иномарки (европейские, корейские, японские, китайские), ВАЗ, ГАЗ и коммерческий транспорт.</p>
+
+                <div class="services-grid">
+                    <div class="service-card featured">
+                        <div>
+                            <div class="service-badge">Спецпредложение</div>
+                            <h3>Восстановление шаровых опор (SGR)</h3>
+                            <p>Восстановление шаровых опор и рычагов на профессиональном станке по технологии SGR. Ресурс как у новой детали без переплаты за рычаг в сборе.</p>
+                        </div>
+                        <div class="service-price">2 000 ₽ / шт.</div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>Диагностика и ремонт ходовой части</h3>
+                            <p>Проверка подвески на подъемнике, замена стоек, амортизаторов, сайлентблоков, ступичных подшипников и рулевых наконечников.</p>
+                        </div>
+                        <div class="service-price">от 700 ₽</div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>Замена масла и фильтров (ТО)</h3>
+                            <p>Экспресс-замена масла в двигателе и коробке передач, замена воздушного, салонного и топливного фильтров. Масла в наличии.</p>
+                        </div>
+                        <div class="service-price">от 800 ₽</div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>Шиномонтаж и балансировка</h3>
+                            <p>Сезонная переобувка, ремонт проколов и боковых порезов, точная балансировка колес легковых авто и кроссоверов.</p>
+                        </div>
+                        <div class="service-price">от 1 400 ₽</div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>Ремонт двигателя, КПП и тормозов</h3>
+                            <p>Замена ремней и цепей ГРМ, сцепления, тормозных дисков и колодок, обслуживание суппортов и выхлопной системы.</p>
+                        </div>
+                        <div class="service-price">после осмотра</div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>Свой магазин автозапчастей</h3>
+                            <p>Подберем оригинал или проверенный аналог под ваш бюджет. Запчасти в наличии и быстрая доставка под заказ прямо в бокс.</p>
+                        </div>
+                        <div class="service-price">по ценам магазина</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 4: Преимущества -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Почему водители выбирают «Форсаж Авто»</h2>
+                <p class="section-desc">Работаем на совесть больше 10 лет — нас рекомендуют друзьям и соседям по району.</p>
+
+                <div class="adv-grid">
+                    <div class="adv-card">
+                        <div class="adv-num">01</div>
+                        <h3>Экономия на ремонте подвески</h3>
+                        <p>Благодаря станку SGR восстанавливаем неразборные рычаги и шаровые опоры — вы экономите тысячи рублей на покупке новых узлов.</p>
+                    </div>
+                    <div class="adv-card">
+                        <div class="adv-num">02</div>
+                        <h3>Всё в одном месте без беготни</h3>
+                        <p>Не нужно ездить по городу в поисках нужной детали — собственный магазин запчастей находится прямо при автотехцентре.</p>
+                    </div>
+                    <div class="adv-card">
+                        <div class="adv-num">03</div>
+                        <h3>Комфорт и прозрачность</h3>
+                        <p>Удобная парковка, оплата картой, Wi-Fi и зона ожидания (можно приехать даже с домашним питомцем).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 5: Контакты -->
+        <section id="contacts">
+            <div class="container">
+                <div class="contact-wrap">
+                    <div>
+                        <h2 class="section-title">Контакты и заезд</h2>
+                        <p class="section-desc">Запишитесь на удобное время по телефону или в мессенджере, чтобы заехать без очереди.</p>
+
+                        <ul class="contact-list">
+                            <li>
+                                <span>Адрес автотехцентра:</span>
+                                <strong>Ивановская обл., с. Ново-Талицы, ул. Радужная, с1</strong>
+                                <small style="color: var(--text-muted);">(ориентир — ост. Совхоз Тепличный)</small>
+                            </li>
+                            <li>
+                                <span>Телефон приемки и магазина запчастей:</span>
+                                <a href="tel:+79022425012" style="color: var(--accent); font-weight: 800; font-size: 1.2rem; text-decoration: none;">+7 (902) 242-50-12</a>
+                            </li>
+                            <li>
+                                <span>Оплата и сервис:</span>
+                                Наличные, оплата банковской картой, парковка, Wi-Fi
+                            </li>
+                        </ul>
+
+                        <div class="contact-buttons">
+                            <a href="tel:+79022425012" class="btn btn-primary">Позвонить в «Форсаж Авто»</a>
+                            <a href="https://wa.me/79022425012" target="_blank" rel="noopener" class="btn btn-wa">Написать в WhatsApp</a>
+                            <a href="https://yandex.ru/maps/org/forsazh_avto/105771145717/" target="_blank" rel="noopener" class="btn btn-outline">Открыть в Яндекс.Картах</a>
+                        </div>
+                    </div>
+
+                    <div class="map-frame">
+                        <iframe src="https://yandex.ru/map-widget/v1/?oid=105771145717&ol=biz" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="min-height: 320px; display: block;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Автотехцентр «Форсаж Авто» — с. Ново-Талицы, ул. Радужная, с1. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('calcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const car = document.getElementById('car').value.trim();
+            const service = document.getElementById('service').value;
+            const contact = document.getElementById('contact').value.trim();
+
+            const msgBox = document.getElementById('successMsg');
+            msgBox.style.display = 'block';
+
+            const text = encodeURIComponent(
+                `Здравствуйте! Заявка с сайта Форсаж Авто:
+Авто: ${car}
+Услуга: ${service}
+Мой контакт: ${contact}`
+            );
+
+            setTimeout(() => {
+                window.open(`https://wa.me/79022425012?text=${text}`, '_blank');
+            }, 600);
+        });
+    </script>
+</body>
+</html>
