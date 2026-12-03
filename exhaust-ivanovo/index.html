@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exhaust — студия тюнинга и ремонта выхлопных систем в Иваново</title>
+  <title>EXHAUST — студия тюнинга и ремонта выхлопных систем в Иваново</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #FF5A1F;
-      --accent-hover: #FF7340;
-      --accent-glow: rgba(255, 90, 31, 0.25);
-      --glass: rgba(17, 21, 28, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --red: #EF4444;
+      --red-hover: #F87171;
+      --red-glow: rgba(239, 68, 68, 0.28);
+      --titanium: #38BDF8;
+      --steel: #CBD5E1;
+      --glass: rgba(15, 18, 25, 0.80);
+      --glass-border: rgba(239, 68, 68, 0.22);
       --text: #F8FAFC;
       --muted: #94A3B8;
+      --head: 'Chakra Petch', sans-serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
@@ -27,8 +30,8 @@
       color: var(--text);
       line-height: 1.55;
       background:
-        linear-gradient(180deg, rgba(10, 12, 16, 0.62) 0%, rgba(10, 12, 16, 0.76) 50%, rgba(10, 12, 16, 0.88) 100%),
-        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85') center/cover fixed no-repeat;
+        linear-gradient(180deg, rgba(9, 10, 15, 0.64) 0%, rgba(9, 10, 15, 0.78) 50%, rgba(9, 10, 15, 0.90) 100%),
+        url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1920&q=85') center/cover fixed no-repeat;
       min-height: 100vh;
       padding-bottom: 72px;
       -webkit-font-smoothing: antialiased;
@@ -37,165 +40,157 @@
 
     .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    h1, h2, h3 { font-family: var(--head); letter-spacing: 0.01em; }
     a { color: inherit; text-decoration: none; }
 
-    .glass {
+    .carbon-card {
       background: var(--glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      border-radius: 18px;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      border-radius: 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
-    .glass:hover {
-      border-color: rgba(255, 90, 31, 0.45);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 28px var(--accent-glow);
+    .carbon-card:hover {
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 26px var(--red-glow);
     }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 15px;
       cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
       font-family: var(--sans);
     }
-    .btn-primary {
-      background: var(--accent); color: #0B0D10;
-      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.35);
+    .btn-red {
+      background: var(--red); color: #FFF;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
     }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08); color: var(--text);
-      border-color: rgba(255, 255, 255, 0.18);
+    .btn-red:hover { background: var(--red-hover); transform: translateY(-1px); }
+    .btn-steel {
+      background: rgba(255, 255, 255, 0.07); color: var(--text);
+      border-color: rgba(203, 213, 225, 0.25);
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
-    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 9px; }
+    .btn-steel:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 8px; }
 
     /* Header */
     .header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(10, 12, 16, 0.78);
+      background: rgba(9, 10, 15, 0.84);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--glass-border);
     }
     .header-inner {
       display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-    .brand-logo {
-      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+    .brand-emblem {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, #161922, #090A0F);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .header-badges { display: none; align-items: center; gap: 10px; }
     @media (min-width: 960px) { .header-badges { display: flex; } }
     .pill {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 6px 12px; border-radius: 999px; font-size: 12px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .dot-live {
       width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
-      box-shadow: 0 0 10px #22C55E; animation: pulse 1.8s infinite;
+      box-shadow: 0 0 10px #22C55E; animation: pulse 1.6s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(1.25); }
+      50% { opacity: 0.5; transform: scale(1.25); }
     }
     .header-phone {
       font-family: var(--mono); font-weight: 700; font-size: 14px;
       padding: 10px 15px; border-radius: 10px;
-      background: rgba(255, 90, 31, 0.16); color: var(--accent);
-      border: 1px solid rgba(255, 90, 31, 0.4); white-space: nowrap;
+      background: rgba(239, 68, 68, 0.15); color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45); white-space: nowrap;
     }
 
     /* Hero */
-    .hero { padding: 54px 0 36px; }
+    .hero { padding: 52px 0 32px; }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
     @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.2fr 0.85fr; gap: 40px; } }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--accent); margin-bottom: 14px;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--titanium); margin-bottom: 12px;
     }
     .hero h1 {
-      font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; line-height: 1.1;
-      letter-spacing: -0.03em; margin-bottom: 18px;
+      font-size: clamp(30px, 4.3vw, 48px); font-weight: 700; line-height: 1.1; margin-bottom: 18px;
     }
-    .hero h1 span { color: var(--accent); }
+    .hero h1 span { color: var(--red); }
     .hero-sub { font-size: 16px; color: #E2E8F0; max-width: 600px; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Telemetry Widget */
+    /* Telemetry Box */
     .telemetry { padding: 24px; }
     .tel-head {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .tel-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
     .stars { color: #FACC15; font-family: var(--mono); font-weight: 700; font-size: 14px; }
     .tel-live {
       display: flex; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 12px; margin-bottom: 14px;
-      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
-      font-size: 14px; font-weight: 600;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
+      font-size: 14px; font-weight: 700;
     }
     .tel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .tel-box {
-      padding: 12px 10px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border);
+      padding: 12px 8px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
     }
-    .tel-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); }
+    .tel-val { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--titanium); }
     .tel-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
     /* Marquee */
     .marquee-wrap {
       overflow: hidden; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
-      background: rgba(10, 12, 16, 0.65); backdrop-filter: blur(10px);
+      background: rgba(9, 10, 15, 0.7); backdrop-filter: blur(10px);
       padding: 14px 0; margin-top: 24px;
     }
-    .marquee-track {
-      display: flex; gap: 40px; width: max-content;
-      animation: marquee 30s linear infinite;
-    }
+    .marquee-track { display: flex; gap: 40px; width: max-content; animation: marquee 26s linear infinite; }
     .marquee-item {
       font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
-      color: var(--muted); text-transform: uppercase; white-space: nowrap;
+      color: var(--steel); text-transform: uppercase; white-space: nowrap;
     }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     /* Sections */
-    section { padding: 56px 0; }
-    .sec-head { margin-bottom: 28px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    section { padding: 54px 0; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 700; margin-bottom: 6px; }
     .sec-head p { color: #CBD5E1; font-size: 15px; }
 
-    /* Inspector */
-    .inspector-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 900px) { .inspector-grid { grid-template-columns: 0.9fr 1.1fr; } }
-    .zone-list { display: flex; flex-direction: column; gap: 10px; }
-    .zone-btn {
+    /* Sound Configurator */
+    .cfg-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .cfg-grid { grid-template-columns: 0.95fr 1.05fr; } }
+    .mode-list { display: flex; flex-direction: column; gap: 10px; }
+    .mode-btn {
       width: 100%; text-align: left; padding: 16px 18px; border-radius: 14px;
       background: var(--glass); border: 1px solid var(--glass-border);
       color: var(--text); font-family: var(--sans); font-size: 15px; font-weight: 700;
       cursor: pointer; display: flex; justify-content: space-between; align-items: center;
       transition: all 0.2s;
     }
-    .zone-btn:hover { border-color: rgba(255, 90, 31, 0.5); }
-    .zone-btn.active { background: rgba(255, 90, 31, 0.18); border-color: var(--accent); color: #FFF; }
-    .inspector-panel { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .insp-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
-    .insp-badge {
-      font-family: var(--mono); font-size: 13px; font-weight: 700;
-      padding: 6px 12px; border-radius: 8px;
-      background: rgba(255, 90, 31, 0.15); color: var(--accent); border: 1px solid rgba(255, 90, 31, 0.35);
-    }
-    .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #E2E8F0; }
-    .checklist li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+    .mode-btn.active { background: rgba(239, 68, 68, 0.2); border-color: var(--red); }
+    .cfg-panel { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .sound-meter { margin: 12px 0; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 12px; font-family: var(--mono); color: var(--steel); margin-bottom: 6px; }
+    .meter-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--titanium), var(--red)); border-radius: 999px; transition: width 0.35s ease; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 12px 0 18px; }
+    .checklist li { display: flex; gap: 10px; font-size: 14px; color: #E2E8F0; }
+    .checklist li::before { content: "▸"; color: var(--red); font-weight: 800; }
 
     /* Bento */
     .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -204,19 +199,15 @@
       .bento-large { grid-row: span 2; }
     }
     .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .bento-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .bento-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
     .bento-card p { font-size: 14px; color: var(--muted); }
     .phone-mock {
-      background: rgba(10, 12, 16, 0.85); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 14px;
+      background: rgba(9, 10, 15, 0.88); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 14px;
     }
-    .msg-in {
-      background: #1E2430; border-radius: 12px; padding: 12px 14px; font-size: 13px;
-      line-height: 1.5; margin-bottom: 10px;
-    }
-    .msg-actions { display: flex; justify-content: flex-end; }
+    .msg-in { background: #1C212D; border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-bottom: 10px; }
     .msg-ok {
-      background: #22C55E; color: #0B0D10; border: none; border-radius: 9px;
+      background: #22C55E; color: #090A0F; border: 0; border-radius: 9px;
       padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
@@ -224,90 +215,75 @@
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .tab-btn {
       padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: var(--glass); color: var(--muted); border: 1px solid var(--glass-border);
-      cursor: pointer; transition: all 0.2s;
+      background: var(--glass); color: var(--muted); border: 1px solid var(--glass-border); cursor: pointer;
     }
-    .tab-btn.active { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+    .tab-btn.active { background: var(--red); color: #FFF; border-color: var(--red); }
     .price-list { display: flex; flex-direction: column; gap: 10px; }
-    .price-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 18px 20px;
-    }
+    .price-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; }
     .price-name { font-weight: 700; font-size: 16px; margin-bottom: 3px; }
     .price-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .price-right { display: flex; align-items: center; gap: 14px; }
-    .price-val { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--accent); }
+    .price-val { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--titanium); }
 
     /* Quiz */
     .quiz-card { padding: 28px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .chip {
       padding: 10px 15px; border-radius: 10px; font-size: 14px; font-weight: 600;
       background: rgba(255, 255, 255, 0.05); color: var(--text);
-      border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer;
     }
-    .chip.active { background: rgba(255, 90, 31, 0.2); border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #FCA5A5; }
     .quiz-inputs { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
     @media (min-width: 768px) { .quiz-inputs { grid-template-columns: 1fr 1fr; } }
     .input {
-      width: 100%; padding: 13px 16px; border-radius: 11px;
-      background: rgba(10, 12, 16, 0.8); border: 1px solid var(--glass-border);
+      width: 100%; padding: 13px 16px; border-radius: 10px;
+      background: rgba(9, 10, 15, 0.85); border: 1px solid rgba(255,255,255,0.14);
       color: var(--text); font-family: var(--sans); font-size: 15px; outline: none;
     }
-    .input:focus { border-color: var(--accent); }
+    .input:focus { border-color: var(--red); }
 
-    /* Location */
+    /* Location & Footer */
     .loc-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 900px) { .loc-grid { grid-template-columns: 1.2fr 0.8fr; } }
-    .map-box { overflow: hidden; }
-    .map-frame { width: 100%; height: 320px; border: 0; display: block; }
+    .map-frame { width: 100%; height: 320px; border: 0; display: block; border-radius: 16px; }
     .contact-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 
-    /* Footer */
     .footer {
       border-top: 1px solid var(--glass-border);
-      background: rgba(10, 12, 16, 0.88);
+      background: rgba(9, 10, 15, 0.9);
       backdrop-filter: blur(16px);
-      padding: 44px 0 36px;
-      margin-top: 32px;
+      padding: 44px 0 36px; margin-top: 32px;
     }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
     @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; } }
-    .footer h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+    .footer h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
     .pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pay-badge {
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
-    }
-    .footer-link { color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 14px; }
+    .pay-badge { padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+    .footer-link { color: var(--titanium); text-decoration: underline; cursor: pointer; font-size: 14px; }
     .legal-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.75);
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box { max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 26px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-close {
-      background: rgba(255,255,255,0.1); border: 0; color: #FFF;
-      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
-    }
 
-    /* Mobile Sticky Bar */
+    /* Mobile Bar */
     .mobile-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 10px 12px; background: rgba(10, 12, 16, 0.94);
+      padding: 10px 12px; background: rgba(9, 10, 15, 0.94);
       backdrop-filter: blur(12px); border-top: 1px solid var(--glass-border);
     }
     @media (min-width: 768px) { .mobile-bar { display: none; } }
     .mobile-bar a {
       text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 700;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.12);
     }
-    .mobile-bar a.call { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+    .mobile-bar a.call { background: var(--red); color: #FFF; border-color: var(--red); }
   </style>
 </head>
 <body>
@@ -316,12 +292,14 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#" class="brand">
-        <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="44" height="44" rx="10" fill="#13161C"/>
-          <path d="M9 27H20L24 19H35" stroke="#FF5A1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="15" cy="17" r="4.5" stroke="#F8FAFC" stroke-width="2.2"/>
-          <path d="M28 28H35M31.5 24.5V31.5" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
+        <span class="brand-emblem">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9" cy="13" r="5" stroke="#CBD5E1" stroke-width="2.2"/>
+            <circle cx="9" cy="13" r="2.2" fill="#EF4444"/>
+            <circle cx="17" cy="13" r="5" stroke="#38BDF8" stroke-width="2.2"/>
+            <circle cx="17" cy="13" r="2.2" fill="#EF4444"/>
+          </svg>
+        </span>
         <span>EXHAUST</span>
       </a>
       <div class="header-badges">
@@ -336,20 +314,20 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Студия тюнинга и ремонта выхлопных систем</div>
-        <h1>Ремонт и&nbsp;тюнинг <span>выхлопных систем</span> любой сложности в&nbsp;Иваново</h1>
+        <div class="eyebrow">Carbon &amp; Titanium Exhaust Studio • Иваново</div>
+        <h1>Ремонт, аргоновая сварка и&nbsp;<span>тюнинг выхлопных систем</span> в&nbsp;Иваново</h1>
         <p class="hero-sub">
-          Сварка аргоном (TIG), замена гофр и катализаторов на пламегасители, изготовление кастомного раздвоенного выхлопа с сочным звуком.
+          Восстанавливаем штатную тишину, удаляем забитые катализаторы и строим кастомный раздвоенный выхлоп из нержавейки с настройкой бархатного тембра звука.
         </p>
         <div class="hero-actions">
-          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость выхлопа</a>
-          <a href="https://wa.me/79012812229" target="_blank" rel="noopener" class="btn btn-secondary">Написать мастеру в WhatsApp / Telegram</a>
+          <a href="#configurator" class="btn btn-red">Подобрать конфигурацию выхлопа</a>
+          <a href="https://wa.me/79012812229" target="_blank" rel="noopener" class="btn btn-steel">Написать в WhatsApp / Telegram</a>
         </div>
       </div>
 
-      <div class="glass telemetry">
+      <div class="carbon-card telemetry">
         <div class="tel-head">
-          <span class="tel-title">Телеметрия бокса</span>
+          <span class="tel-title">Статус поста аргоновой сварки</span>
           <span class="stars">★★★★★ 4.5</span>
         </div>
         <div class="tel-live">
@@ -358,16 +336,16 @@
         </div>
         <div class="tel-grid">
           <div class="tel-box">
-            <div class="tel-val">от 45</div>
-            <div class="tel-lbl">мин замена гофры</div>
+            <div class="tel-val">AISI 304</div>
+            <div class="tel-lbl">нержавейка / 409</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-val">~45 мин</div>
+            <div class="tel-lbl">замена гофры</div>
           </div>
           <div class="tel-box">
             <div class="tel-val">TIG</div>
-            <div class="tel-lbl">сварка аргоном</div>
-          </div>
-          <div class="tel-box">
-            <div class="tel-val">AISI 304</div>
-            <div class="tel-lbl">нержавейка</div>
+            <div class="tel-lbl">аргоновая сварка</div>
           </div>
         </div>
       </div>
@@ -376,51 +354,51 @@
     <div class="marquee-wrap">
       <div class="marquee-track">
         <span class="marquee-item">BMW</span><span class="marquee-item">Audi</span><span class="marquee-item">Mercedes-Benz</span>
-        <span class="marquee-item">Volkswagen</span><span class="marquee-item">Skoda</span><span class="marquee-item">Toyota</span>
-        <span class="marquee-item">Lexus</span><span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span>
-        <span class="marquee-item">Mazda</span><span class="marquee-item">Lada</span><span class="marquee-item">Chery</span>
-        <span class="marquee-item">Geely</span><span class="marquee-item">Haval</span>
+        <span class="marquee-item">VAG</span><span class="marquee-item">Toyota</span><span class="marquee-item">Lexus</span>
+        <span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span><span class="marquee-item">Mazda</span>
+        <span class="marquee-item">Subaru</span><span class="marquee-item">Lada</span><span class="marquee-item">Chery</span><span class="marquee-item">Geely</span>
         <span class="marquee-item">BMW</span><span class="marquee-item">Audi</span><span class="marquee-item">Mercedes-Benz</span>
-        <span class="marquee-item">Volkswagen</span><span class="marquee-item">Skoda</span><span class="marquee-item">Toyota</span>
-        <span class="marquee-item">Lexus</span><span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span>
-        <span class="marquee-item">Mazda</span><span class="marquee-item">Lada</span><span class="marquee-item">Chery</span>
-        <span class="marquee-item">Geely</span><span class="marquee-item">Haval</span>
+        <span class="marquee-item">VAG</span><span class="marquee-item">Toyota</span><span class="marquee-item">Lexus</span>
+        <span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span><span class="marquee-item">Mazda</span>
+        <span class="marquee-item">Subaru</span><span class="marquee-item">Lada</span><span class="marquee-item">Chery</span><span class="marquee-item">Geely</span>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Inspector -->
-  <section id="inspector">
+  <!-- Sound Configurator -->
+  <section id="configurator">
     <div class="container">
       <div class="sec-head">
-        <h2>Инспектор выхлопной системы</h2>
-        <p>Выберите узел — посмотрите этапы работы, время и ориентир стоимости</p>
+        <h2>Конфигуратор звука и трассы выхлопа</h2>
+        <p>Выберите желаемый характер звучания — покажем состав работ, громкость и стоимость</p>
       </div>
-      <div class="inspector-grid">
-        <div class="zone-list" id="zoneList">
-          <button type="button" class="zone-btn active" data-zone="0">1. Гофра и герметичность <span>→</span></button>
-          <button type="button" class="zone-btn" data-zone="1">2. Катализатор и пламегаситель <span>→</span></button>
-          <button type="button" class="zone-btn" data-zone="2">3. Резонатор и глушитель <span>→</span></button>
-          <button type="button" class="zone-btn" data-zone="3">4. Раздвоенный кастом-выхлоп <span>→</span></button>
-          <button type="button" class="zone-btn" data-zone="4">5. Насадки и тюнинг звука <span>→</span></button>
+      <div class="cfg-grid">
+        <div class="mode-list" id="modeList">
+          <button type="button" class="mode-btn active" data-mode="0">1. Тихий сток (Заводская тишина) <span>от 3 500 ₽</span></button>
+          <button type="button" class="mode-btn" data-mode="1">2. Чистое дыхание (Катализатор → Пламегаситель) <span>от 4 500 ₽</span></button>
+          <button type="button" class="mode-btn" data-mode="2">3. Deep Bass (Бархатный спортивный тембр) <span>от 7 500 ₽</span></button>
+          <button type="button" class="mode-btn" data-mode="3">4. Dual Exhaust (Раздвоенный выхлоп + насадки) <span>от 12 000 ₽</span></button>
         </div>
 
-        <div class="glass inspector-panel">
+        <div class="carbon-card cfg-panel">
           <div>
-            <h3 id="inspTitle" style="font-size: 22px; font-weight: 800;">1. Гофра и герметичность</h3>
-            <div class="insp-meta">
-              <span class="insp-badge" id="inspTime">~45 мин</span>
-              <span class="insp-badge" id="inspPrice">от 3 500 ₽</span>
+            <h3 id="cfgTitle" style="font-size: 22px;">1. Тихий сток (Заводская тишина)</h3>
+            <div style="display: flex; gap: 10px; margin: 10px 0;">
+              <span class="pill mono" id="cfgTime" style="color: var(--titanium);">~45 мин</span>
+              <span class="pill mono" id="cfgPrice" style="color: var(--red);">от 3 500 ₽</span>
             </div>
-            <ul class="checklist" id="inspList">
-              <li>Демонтаж и вырезка прогоревшей гофры приёмной трубы</li>
-              <li>Подбор усиленной 3-слойной гофры (Interlock) со склада</li>
-              <li>Аргонодуговая или полуавтоматическая обварка по кругу</li>
-              <li>Проверка герметичности трассы под нагрузкой на подъемнике</li>
+            <div class="sound-meter">
+              <div class="meter-label"><span>Громкость / Бас</span><span id="cfgDb">25% (Штатный комфорт)</span></div>
+              <div class="meter-bar"><div class="meter-fill" id="cfgFill" style="width: 25%;"></div></div>
+            </div>
+            <ul class="checklist" id="cfgList">
+              <li>Замена прогоревшей гофры на усиленную Interlock</li>
+              <li>Восстановление герметичности фланцев и соединений</li>
+              <li>Сохранение 100% заводской тишины в салоне</li>
             </ul>
           </div>
           <div>
-            <button type="button" class="btn btn-primary" onclick="bookZone()">Записаться на эту работу</button>
+            <button type="button" class="btn btn-red" onclick="applyMode()">Рассчитать этот вариант под моё авто</button>
           </div>
         </div>
       </div>
@@ -431,47 +409,47 @@
   <section>
     <div class="container">
       <div class="sec-head">
-        <h2>Почему выбирают студию Exhaust</h2>
-        <p>Прозрачный фото/видео отчёт по сварке и комплектующие в наличии в боксе</p>
+        <h2>Почему владельцы выбирают EXHAUST</h2>
+        <p>Чистые аргоновые швы, комплектующие в наличии в боксе и фото/видео отчёт</p>
       </div>
       <div class="bento-grid">
-        <div class="glass bento-card bento-large">
+        <div class="carbon-card bento-card bento-large">
           <div>
-            <h3>Фото швов и видео звука в мессенджер</h3>
-            <p>Согласуем каждый этап и показываем результат до выдачи автомобиля.</p>
+            <h3>Отчёт мастера с подъемника в Telegram / WhatsApp</h3>
+            <p>Показываем проблему, качество аргонового шва и записываем звук выхлопа до выдачи авто.</p>
           </div>
           <div class="phone-mock">
             <div class="msg-in">
-              Добрый день! Сняли трассу, прогорела гофра и забился катализатор. Прикрепляю фото швов аргоном и видео звука после установки пламегасителя.
+              Привет! Сняли трассу, прогорела гофра и осыпался катализатор. Сварили новый узел аргоном из нержавейки, скидываю фото шва и видео звука на холостых.
             </div>
-            <div class="msg-actions">
-              <button type="button" class="msg-ok" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Отлично, забираю авто!</button>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="msg-ok" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Звук огонь, выезжаю забирать!</button>
             </div>
           </div>
         </div>
 
-        <div class="glass bento-card">
+        <div class="carbon-card bento-card">
           <div>
-            <h3>Сварка аргоном (TIG)</h3>
-            <p>Работаем с нержавеющей сталью AISI 304 и штатными трассами — ровные, герметичные швы.</p>
+            <h3>Аргонодуговая сварка (TIG)</h3>
+            <p>Варим нержавеющую сталь AISI 304 / 409 с поддувом — аккуратные и долговечные швы.</p>
           </div>
-          <div class="mono" style="color: var(--accent); font-weight: 700;">AISI 304 • TIG</div>
+          <div class="mono" style="color: var(--titanium); font-weight: 700;">от 1 500 ₽</div>
         </div>
 
-        <div class="glass bento-card">
+        <div class="carbon-card bento-card">
           <div>
-            <h3>Всё в наличии в боксе</h3>
-            <p>Гофры, пламегасители, резонаторы и декоративные насадки — не нужно ждать доставку.</p>
+            <h3>Комплектующие в наличии</h3>
+            <p>Гофры Interlock, пламегасители с керамоволокном, резонаторы и спортивные насадки прямо в боксе.</p>
           </div>
-          <div class="mono" style="color: var(--accent); font-weight: 700;">Свой склад деталей</div>
+          <div class="mono" style="color: var(--red); font-weight: 700;">Без ожидания доставки</div>
         </div>
 
-        <div class="glass bento-card">
+        <div class="carbon-card bento-card">
           <div>
-            <h3>Честная смета и гарантия</h3>
-            <p>Фиксируем стоимость до начала сварочных работ и даём гарантию на швы.</p>
+            <h3>Гарантия на герметичность</h3>
+            <p>Отвечаем за каждый сварной шов и отсутствие постороннего звона или гула в салоне.</p>
           </div>
-          <div class="mono" style="color: var(--muted);">Гарантия на работы</div>
+          <div class="mono" style="color: var(--steel);">По заказ-наряду</div>
         </div>
       </div>
     </div>
@@ -481,103 +459,67 @@
   <section id="prices">
     <div class="container">
       <div class="sec-head">
-        <h2>Прайс-лист и тайминги</h2>
-        <p>Нажмите «+ В расчет», чтобы сразу подставить услугу в заявку</p>
+        <h2>Прайс-лист студии EXHAUST</h2>
+        <p>Нажмите «+ В расчет», чтобы подставить работу в заявку</p>
       </div>
       <div class="tabs" id="priceTabs">
-        <button type="button" class="tab-btn active" data-cat="all">Все услуги</button>
-        <button type="button" class="tab-btn" data-cat="repair">Ремонт выхлопа</button>
+        <button type="button" class="tab-btn active" data-cat="all">Все работы</button>
+        <button type="button" class="tab-btn" data-cat="repair">Ремонт и гофры</button>
         <button type="button" class="tab-btn" data-cat="cat">Катализаторы</button>
-        <button type="button" class="tab-btn" data-cat="tuning">Тюнинг и звук</button>
+        <button type="button" class="tab-btn" data-cat="tuning">Тюнинг и разводка</button>
       </div>
       <div class="price-list" id="priceList">
-        <div class="glass price-row" data-cat="repair">
-          <div>
-            <div class="price-name">Замена гофры глушителя</div>
-            <div class="price-time">~45 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">от 3 500 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Замена гофры')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="repair">
+          <div><div class="price-name">Замена гофры глушителя (Interlock)</div><div class="price-time">~45 мин</div></div>
+          <div class="price-right"><span class="price-val">от 3 500 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Замена гофры')">+ В расчет</button></div>
         </div>
-        <div class="glass price-row" data-cat="repair">
-          <div>
-            <div class="price-name">Замена резонатора выхлопной системы</div>
-            <div class="price-time">~60 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">5 500 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Замена резонатора')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="repair">
+          <div><div class="price-name">Замена резонатора выхлопной системы</div><div class="price-time">~60 мин</div></div>
+          <div class="price-right"><span class="price-val">5 500 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Замена резонатора')">+ В расчет</button></div>
         </div>
-        <div class="glass price-row" data-cat="tuning">
-          <div>
-            <div class="price-name">Изготовление раздвоенного выхлопа</div>
-            <div class="price-time">~180 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">от 12 000 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Раздвоенный выхлоп')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="tuning">
+          <div><div class="price-name">Изготовление раздвоенного выхлопа</div><div class="price-time">~180 мин</div></div>
+          <div class="price-right"><span class="price-val">от 12 000 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Раздвоенный выхлоп')">+ В расчет</button></div>
         </div>
-        <div class="glass price-row" data-cat="cat">
-          <div>
-            <div class="price-name">Замена катализатора на пламегаситель</div>
-            <div class="price-time">~90 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">от 4 500 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Удаление катализатора')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="cat">
+          <div><div class="price-name">Замена катализатора на пламегаситель</div><div class="price-time">~90 мин</div></div>
+          <div class="price-right"><span class="price-val">от 4 500 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Удалить катализатор')">+ В расчет</button></div>
         </div>
-        <div class="glass price-row" data-cat="repair">
-          <div>
-            <div class="price-name">Сварка и ремонт глушителя / приемной трубы</div>
-            <div class="price-time">~40 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">от 1 500 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Сварка аргоном')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="repair">
+          <div><div class="price-name">Сварка аргоном и ремонт глушителя</div><div class="price-time">~40 мин</div></div>
+          <div class="price-right"><span class="price-val">от 1 500 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Сварка аргоном')">+ В расчет</button></div>
         </div>
-        <div class="glass price-row" data-cat="tuning">
-          <div>
-            <div class="price-name">Установка декоративных насадок на выхлоп</div>
-            <div class="price-time">~45 мин</div>
-          </div>
-          <div class="price-right">
-            <span class="price-val">от 2 500 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Установка насадок')">+ В расчет</button>
-          </div>
+        <div class="carbon-card price-row" data-cat="tuning">
+          <div><div class="price-name">Установка спортивных насадок на выхлоп</div><div class="price-time">~45 мин</div></div>
+          <div class="price-right"><span class="price-val">от 2 500 ₽</span><button type="button" class="btn btn-steel btn-sm" onclick="addCalc('Насадки на глушитель')">+ В расчет</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Quiz Calculator -->
+  <!-- Quiz -->
   <section id="calculator">
     <div class="container">
       <div class="sec-head">
-        <h2>Квиз-калькулятор заявки</h2>
-        <p>Выберите проблему или задачу — сформируем готовое сообщение мастеру</p>
+        <h2>Рассчитать стоимость под ваш автомобиль</h2>
+        <p>Выберите симптом или задачу — мастер ответит с точной сметой</p>
       </div>
-      <div class="glass quiz-card">
+      <div class="carbon-card quiz-card">
         <div class="chips" id="quizChips">
           <button type="button" class="chip active" data-val="Сечет / рычит глушитель">Сечет / рычит глушитель</button>
           <button type="button" class="chip" data-val="Замена гофры">Замена гофры</button>
-          <button type="button" class="chip" data-val="Удаление катализатора">Удаление катализатора</button>
+          <button type="button" class="chip" data-val="Удалить катализатор">Удалить катализатор</button>
           <button type="button" class="chip" data-val="Раздвоенный выхлоп">Раздвоенный выхлоп</button>
-          <button type="button" class="chip" data-val="Установка насадок">Установка насадок</button>
+          <button type="button" class="chip" data-val="Насадки на глушитель">Насадки на глушитель</button>
           <button type="button" class="chip" data-val="Сварка аргоном">Сварка аргоном</button>
         </div>
         <div class="quiz-inputs">
-          <input type="text" id="carModel" class="input" placeholder="Марка, модель и объем двигателя (например, BMW F30 2.0)" />
+          <input type="text" id="carModel" class="input" placeholder="Марка, модель и объем мотора (напр., BMW 320i 2.0)" />
           <input type="text" id="userContact" class="input" placeholder="Ваш телефон или @telegram" />
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onclick="submitQuiz('wa')">Отправить в WhatsApp</button>
-          <button type="button" class="btn btn-secondary" onclick="submitQuiz('tg')">Отправить в Telegram</button>
+          <button type="button" class="btn btn-red" onclick="sendQuiz('wa')">Отправить в WhatsApp</button>
+          <button type="button" class="btn btn-steel" onclick="sendQuiz('tg')">Отправить в Telegram</button>
         </div>
       </div>
     </div>
@@ -587,37 +529,36 @@
   <section>
     <div class="container">
       <div class="sec-head">
-        <h2>Как нас найти</h2>
+        <h2>Локация и контакты</h2>
         <p>г. Иваново, ул. Носова, 42/11 (ориентир — 3-й Завокзальный переулок / ЖД вокзал)</p>
       </div>
       <div class="loc-grid">
-        <div class="glass map-box">
-          <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?oid=118436536245&ol=biz" loading="lazy" title="Яндекс.Карта Exhaust Иваново"></iframe>
+        <div class="carbon-card" style="overflow: hidden;">
+          <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?oid=118436536245&ol=biz" loading="lazy" title="Яндекс.Карта EXHAUST Иваново"></iframe>
         </div>
-        <div class="glass contact-card">
+        <div class="carbon-card contact-card">
           <div>
-            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">Студия «Exhaust»</h3>
+            <h3 style="font-size: 20px; margin-bottom: 12px;">EXHAUST — студия выхлопных систем</h3>
             <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Адрес:</strong> г. Иваново, ул. Носова, 42/11</p>
             <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Ориентир:</strong> 3-й Завокзальный пер. / ЖД вокзал</p>
-            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Телефон:</strong> <a href="tel:+79012812229" class="mono" style="color: var(--accent);">+7 (901) 281-22-29</a></p>
-            <p style="font-size: 14px; color: #CBD5E1;"><strong>График:</strong> Ежедневно до 18:00</p>
+            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>График:</strong> Ежедневно до 18:00</p>
+            <p style="font-size: 14px; color: #CBD5E1;"><strong>Телефон:</strong> <a href="tel:+79012812229" class="mono" style="color: var(--red);">+7 (901) 281-22-29</a></p>
           </div>
-          <a href="https://yandex.ru/maps/?oid=118436536245" target="_blank" rel="noopener" class="btn btn-primary">Построить маршрут в Яндекс.Картах</a>
+          <a href="https://yandex.ru/maps/?oid=118436536245" target="_blank" rel="noopener" class="btn btn-red">Построить маршрут в Яндекс.Картах</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Commercial Footer -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <h4>Студия «Exhaust»</h4>
+        <h4>EXHAUST — Иваново</h4>
         <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 6px;">г. Иваново, ул. Носова, 42/11</p>
         <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 6px;">Ежедневно до 18:00</p>
-        <a href="tel:+79012812229" class="mono" style="color: var(--accent); font-weight: 700;">+7 (901) 281-22-29</a>
+        <a href="tel:+79012812229" class="mono" style="color: var(--red); font-weight: 700;">+7 (901) 281-22-29</a>
       </div>
-
       <div>
         <h4>Способы оплаты</h4>
         <div class="pay-badges">
@@ -627,28 +568,27 @@
           <span class="pay-badge">Безнал для юрлиц</span>
         </div>
       </div>
-
       <div>
         <h4>Документы и ссылки</h4>
         <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
-          <span class="footer-link" onclick="document.getElementById('policyModal').classList.add('open')">Политика конфиденциальности</span>
-          <a href="https://yandex.ru/maps/?oid=118436536245" target="_blank" rel="noopener" class="footer-link">Карточка организации в Яндекс.Картах</a>
+          <span class="footer-link" onclick="document.getElementById('policyModal').classList.add('open')">Политика конфиденциальности (152-ФЗ)</span>
+          <a href="https://yandex.ru/maps/?oid=118436536245" target="_blank" rel="noopener" class="footer-link">Карточка в Яндекс.Картах</a>
         </div>
         <p class="legal-note">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
       </div>
     </div>
   </footer>
 
-  <!-- Privacy Policy Modal -->
+  <!-- Privacy Modal -->
   <div class="modal-backdrop" id="policyModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="glass modal-box">
-      <div class="modal-head">
-        <h3 style="font-size: 18px; font-weight: 800;">Политика конфиденциальности (152-ФЗ)</h3>
-        <button type="button" class="modal-close" onclick="document.getElementById('policyModal').classList.remove('open')">×</button>
+    <div class="carbon-card modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 18px;">Политика конфиденциальности (152-ФЗ)</h3>
+        <button type="button" style="background: rgba(255,255,255,0.1); border: 0; color: #FFF; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;" onclick="document.getElementById('policyModal').classList.remove('open')">×</button>
       </div>
       <p style="font-size: 13px; color: #CBD5E1; line-height: 1.6;">
-        Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности студией тюнинга и ремонта выхлопных систем «Exhaust» (г. Иваново, ул. Носова, 42/11).<br><br>
-        Оператор обрабатывает персональные данные (номер телефона, марка и модель автомобиля) исключительно в целях обратной связи, расчёта стоимости работ и записи на обслуживание. Данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.
+        Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных студией тюнинга и ремонта выхлопных систем «EXHAUST» (г. Иваново, ул. Носова, 42/11).<br><br>
+        Оператор обрабатывает контактные данные и сведения об автомобиле исключительно для расчёта стоимости работ, консультации и записи на обслуживание. Данные не передаются третьим лицам, кроме случаев, предусмотренных законом РФ.
       </p>
     </div>
   </div>
@@ -661,105 +601,70 @@
   </nav>
 
   <script>
-    const zones = [
+    const modes = [
       {
-        title: '1. Гофра и герметичность',
-        time: '~45 мин',
-        price: 'от 3 500 ₽',
-        items: [
-          'Демонтаж и вырезка прогоревшей гофры приёмной трубы',
-          'Подбор усиленной 3-слойной гофры (Interlock) со склада',
-          'Аргонодуговая или полуавтоматическая обварка по кругу',
-          'Проверка герметичности трассы под нагрузкой на подъемнике'
-        ]
+        title: '1. Тихий сток (Заводская тишина)',
+        time: '~45 мин', price: 'от 3 500 ₽', db: '25% (Штатный комфорт)', width: '25%',
+        items: ['Замена прогоревшей гофры на усиленную Interlock', 'Восстановление герметичности фланцев и соединений', 'Сохранение 100% заводской тишины в салоне']
       },
       {
-        title: '2. Катализатор и пламегаситель',
-        time: '~90 мин',
-        price: 'от 4 500 ₽',
-        items: [
-          'Осмотр и эндоскопия состояния сот катализатора',
-          'Удаление разрушенного элемента и установка пламегасителя из нержавейки',
-          'Герметичная сварка корпуса с сохранением штатной геометрии',
-          'Проверка работы датчиков кислорода после сборки'
-        ]
+        title: '2. Чистое дыхание (Катализатор → Пламегаситель)',
+        time: '~90 мин', price: 'от 4 500 ₽', db: '35% (Без звона)', width: '35%',
+        items: ['Удаление забитого или осыпавшегося катализатора', 'Установка нержавеющего пламегасителя с керамоволокном', 'Герметичная аргоновая сварка узла']
       },
       {
-        title: '3. Резонатор и глушитель',
-        time: '~60 мин',
-        price: 'от 1 500 ₽',
-        items: [
-          'Поиск мест прогара, трещин и ослабленных креплений',
-          'Замена резонатора или задней банки глушителя',
-          'Сварка аргоном или замена уплотнительных колец и фланцев',
-          'Контроль зазоров по кузову и тепловым экранам'
-        ]
+        title: '3. Deep Bass (Бархатный спортивный тембр)',
+        time: '~120 мин', price: 'от 7 500 ₽', db: '68% (Глубокий бас)', width: '68%',
+        items: ['Доработка банки глушителя под благородный низкий тембр', 'Настройка резонатора Гельмгольца без гула на трассе', 'Аргоновая сварка из нержавеющей стали AISI 304']
       },
       {
-        title: '4. Раздвоенный кастом-выхлоп',
-        time: '~180 мин',
-        price: 'от 12 000 ₽',
-        items: [
-          'Проектирование симметричной разводки трассы под ваш бампер',
-          'Гибка и подгонка труб из нержавеющей стали AISI 304',
-          'Аргонодуговая сварка TIG с ровными декоративными швами',
-          'Финальная настройка баса и проверка отсутствия резонанса в салоне'
-        ]
-      },
-      {
-        title: '5. Насадки и тюнинг звука',
-        time: '~45 мин',
-        price: 'от 2 500 ₽',
-        items: [
-          'Примерка одинарных или сдвоенных насадок (хром, чёрный мат, карбон)',
-          'Аккуратная подрезка и выравнивание по вырезу диффузора',
-          'Подбор прямоточных банок или заслонок для управляемого звука',
-          'Надёжная фиксация сваркой без перекосов'
-        ]
+        title: '4. Dual Exhaust (Раздвоенный выхлоп + насадки)',
+        time: '~180 мин', price: 'от 12 000 ₽', db: '82% (Спорт + Вид)', width: '82%',
+        items: ['Разводка выхлопной трассы на две стороны', 'Установка двойных или овальных насадок под диффузор', 'Симметричная подгонка и аргоновая сварка']
       }
     ];
 
-    let currentZoneTitle = zones[0].title;
-    const zoneBtns = document.querySelectorAll('#zoneList .zone-btn');
-    zoneBtns.forEach(btn => {
+    let currentMode = modes[0].title;
+    const modeBtns = document.querySelectorAll('#modeList .mode-btn');
+    modeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        zoneBtns.forEach(b => b.classList.remove('active'));
+        modeBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const z = zones[Number(btn.dataset.zone)];
-        currentZoneTitle = z.title;
-        document.getElementById('inspTitle').textContent = z.title;
-        document.getElementById('inspTime').textContent = z.time;
-        document.getElementById('inspPrice').textContent = z.price;
-        document.getElementById('inspList').innerHTML = z.items.map(i => `<li>${i}</li>`).join('');
+        const m = modes[Number(btn.dataset.mode)];
+        currentMode = m.title;
+        document.getElementById('cfgTitle').textContent = m.title;
+        document.getElementById('cfgTime').textContent = m.time;
+        document.getElementById('cfgPrice').textContent = m.price;
+        document.getElementById('cfgDb').textContent = m.db;
+        document.getElementById('cfgFill').style.width = m.width;
+        document.getElementById('cfgList').innerHTML = m.items.map(i => `<li>${i}</li>`).join('');
       });
     });
 
-    let selectedSymptom = 'Сечет / рычит глушитель';
+    let selectedTask = 'Сечет / рычит глушитель';
     const chips = document.querySelectorAll('#quizChips .chip');
     chips.forEach(c => {
       c.addEventListener('click', () => {
         chips.forEach(x => x.classList.remove('active'));
         c.classList.add('active');
-        selectedSymptom = c.dataset.val;
+        selectedTask = c.dataset.val;
       });
     });
 
-    function addToCalc(name) {
-      selectedSymptom = name;
+    function addCalc(name) {
+      selectedTask = name;
       chips.forEach(x => x.classList.remove('active'));
       const match = Array.from(chips).find(x => x.dataset.val === name);
       if (match) match.classList.add('active');
       document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function bookZone() {
-      addToCalc(currentZoneTitle);
-    }
+    function applyMode() { addCalc(currentMode); }
 
-    function submitQuiz(ch) {
+    function sendQuiz(ch) {
       const car = document.getElementById('carModel').value.trim() || 'не указано';
       const contact = document.getElementById('userContact').value.trim() || 'не указан';
-      const text = `Здравствуйте! Заявка в студию Exhaust:%0A• Задача: ${encodeURIComponent(selectedSymptom)}%0A• Авто: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
+      const text = `Здравствуйте! Заявка в EXHAUST (Иваново):%0A• Задача: ${encodeURIComponent(selectedTask)}%0A• Авто: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
       if (ch === 'wa') {
         window.open(`https://wa.me/79012812229?text=${text}`, '_blank');
       } else {
