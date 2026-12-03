@@ -6,671 +6,655 @@
   <title>Автотехцентр «Форсаж Авто» — Ново-Талицы | SGR, ТО, Шиномонтаж</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B0D10;
-      --glass: rgba(18, 22, 29, 0.82);
-      --glass-hover: rgba(24, 30, 40, 0.9);
-      --border: rgba(255, 255, 255, 0.12);
-      --border-hover: rgba(249, 115, 22, 0.55);
-      --accent: #F97316;
-      --accent-glow: rgba(249, 115, 22, 0.22);
-      --text: #F3F4F6;
-      --muted: #9CA3AF;
+      --accent: #FF5A1F;
+      --accent-hover: #FF7340;
+      --accent-glow: rgba(255, 90, 31, 0.25);
+      --glass: rgba(17, 21, 28, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(11, 13, 16, 0.72), rgba(11, 13, 16, 0.72)),
-        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85');
-      background-attachment: fixed;
-      background-size: cover;
-      background-position: center;
-      color: var(--text);
       font-family: var(--sans);
+      color: var(--text);
       line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      background:
+        linear-gradient(180deg, rgba(10, 12, 16, 0.62) 0%, rgba(10, 12, 16, 0.76) 50%, rgba(10, 12, 16, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85') center/cover fixed no-repeat;
+      min-height: 100vh;
       padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
     }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     a { color: inherit; text-decoration: none; }
 
-    /* Buttons */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-radius: 18px;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass:hover {
+      border-color: rgba(255, 90, 31, 0.45);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 28px var(--accent-glow);
+    }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
       cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+      font-family: var(--sans);
     }
     .btn-primary {
       background: var(--accent); color: #0B0D10;
-      box-shadow: 0 0 24px rgba(249, 115, 22, 0.32);
+      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.35);
     }
-    .btn-primary:hover { background: #FB923C; transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06); color: var(--text);
-      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.08); color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
     }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.25);
-    }
-    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 8px; }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 9px; }
 
-    /* Glass Cards */
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-    .card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 0 32px var(--accent-glow);
-      background: var(--glass-hover);
-    }
-
-    /* 1. Sticky Header */
+    /* Header */
     .header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 13, 16, 0.8);
+      background: rgba(10, 12, 16, 0.78);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border);
     }
     .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px;
     }
-    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-    .logo-img-wrap {
-      width: 42px; height: 42px; border-radius: 8px; overflow: hidden;
-      border: 1px solid var(--border); background: rgba(249, 115, 22, 0.14);
-      display: grid; place-items: center; flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2); flex-shrink: 0;
     }
-    .logo-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .header-meta { display: none; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
-    @media (min-width: 960px) { .header-meta { display: flex; } }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
-      font-size: 12px; color: var(--text);
+    .header-badges { display: none; align-items: center; gap: 10px; }
+    @media (min-width: 960px) { .header-badges { display: flex; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
     }
     .dot-live {
       width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
-      box-shadow: 0 0 10px #22C55E;
-      animation: pulse 1.8s infinite;
+      box-shadow: 0 0 10px #22C55E; animation: pulse 1.8s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(1.2); }
+      50% { opacity: 0.55; transform: scale(1.25); }
     }
     .header-phone {
-      font-family: var(--mono); font-weight: 600; font-size: 14px;
-      padding: 9px 14px; border-radius: 10px;
-      background: rgba(249, 115, 22, 0.15); color: var(--accent);
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      white-space: nowrap;
+      font-family: var(--mono); font-weight: 700; font-size: 14px;
+      padding: 10px 15px; border-radius: 10px;
+      background: rgba(255, 90, 31, 0.16); color: var(--accent);
+      border: 1px solid rgba(255, 90, 31, 0.4); white-space: nowrap;
     }
-    .header-phone:hover { background: rgba(249, 115, 22, 0.25); }
 
-    /* 2. Hero */
-    .hero { padding: 56px 0 48px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    /* Hero */
+    .hero { padding: 54px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
     @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.2fr 0.85fr; gap: 40px; } }
-    .hero-eyebrow {
+    .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 600; color: var(--accent);
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; line-height: 1.12;
+      font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; line-height: 1.1;
       letter-spacing: -0.03em; margin-bottom: 18px;
     }
-    .hero-sub { font-size: 17px; color: #E5E7EB; max-width: 580px; margin-bottom: 28px; }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub { font-size: 16px; color: #E2E8F0; max-width: 600px; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .dash-card { padding: 24px; }
-    .dash-top {
+    /* Telemetry Widget */
+    .telemetry { padding: 24px; }
+    .tel-head {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--glass-border);
     }
-    .dash-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .rating-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 8px;
-      background: rgba(249, 115, 22, 0.16); color: var(--accent);
-      font-family: var(--mono); font-weight: 700; font-size: 13px;
+    .tel-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .stars { color: #FACC15; font-family: var(--mono); font-weight: 700; font-size: 14px; }
+    .tel-live {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 14px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 14px; font-weight: 600;
     }
-    .dash-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .metric-box {
-      padding: 14px 10px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+    .tel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tel-box {
+      padding: 12px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border);
+      text-align: center;
     }
-    .metric-val { font-family: var(--mono); font-size: 19px; font-weight: 700; color: var(--text); }
-    .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .dash-note { font-size: 13px; color: #D1D5DB; display: flex; align-items: center; gap: 8px; }
+    .tel-val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); }
+    .tel-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+      background: rgba(10, 12, 16, 0.65); backdrop-filter: blur(10px);
+      padding: 14px 0; margin-top: 24px;
+    }
+    .marquee-track {
+      display: flex; gap: 40px; width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--muted); text-transform: uppercase; white-space: nowrap;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
     /* Sections */
-    section { padding: 48px 0; }
+    section { padding: 56px 0; }
     .sec-head { margin-bottom: 28px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .sec-head p { color: #D1D5DB; font-size: 16px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-head p { color: #CBD5E1; font-size: 15px; }
 
-    /* 3. Interactive Node Inspector */
+    /* Inspector */
     .inspector-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 900px) { .inspector-grid { grid-template-columns: 0.9fr 1.1fr; } }
-    .inspector-tabs { display: flex; flex-direction: column; gap: 10px; }
-    .node-tab {
-      text-align: left; padding: 16px 18px; border-radius: 14px;
-      background: var(--glass); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); color: var(--text);
-      font-weight: 600; font-size: 15px; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      transition: all 0.2s ease;
+    .zone-list { display: flex; flex-direction: column; gap: 10px; }
+    .zone-btn {
+      width: 100%; text-align: left; padding: 16px 18px; border-radius: 14px;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      color: var(--text); font-family: var(--sans); font-size: 15px; font-weight: 700;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.2s;
     }
-    .node-tab:hover { border-color: rgba(249, 115, 22, 0.4); }
-    .node-tab.active {
-      background: rgba(249, 115, 22, 0.16);
-      border-color: var(--accent); color: var(--accent);
+    .zone-btn:hover { border-color: rgba(255, 90, 31, 0.5); }
+    .zone-btn.active {
+      background: rgba(255, 90, 31, 0.18); border-color: var(--accent); color: #FFF;
     }
-    .inspector-detail { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-    .inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .inspector-head h3 { font-size: 22px; font-weight: 700; }
-    .inspector-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .inspector-list li {
-      display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #E5E7EB;
+    .inspector-panel { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .insp-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+    .insp-badge {
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(255, 90, 31, 0.15); color: var(--accent); border: 1px solid rgba(255, 90, 31, 0.35);
     }
-    .inspector-list li::before {
-      content: "✓"; color: var(--accent); font-weight: 700; font-family: var(--mono);
-    }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #E2E8F0; }
+    .checklist li::before { content: "✓"; color: var(--accent); font-weight: 800; }
 
-    /* 4. Quiz Calculator */
-    .quiz-card { padding: 28px; }
-    .tags-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-    .tag-btn {
-      padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 500;
-      background: rgba(255, 255, 255, 0.05); color: var(--text);
-      border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
-    }
-    .tag-btn:hover { border-color: rgba(249, 115, 22, 0.45); }
-    .tag-btn.active { background: rgba(249, 115, 22, 0.18); color: var(--accent); border-color: var(--accent); }
-    .quiz-fields { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
-    @media (min-width: 768px) { .quiz-fields { grid-template-columns: 1fr 1fr; } }
-    .input {
-      width: 100%; padding: 13px 16px; border-radius: 10px;
-      background: rgba(11, 13, 16, 0.85); border: 1px solid var(--border);
-      color: var(--text); font-family: var(--sans); font-size: 15px; outline: none;
-    }
-    .input:focus { border-color: var(--accent); }
-    .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    /* 5. Bento Grid */
+    /* Bento */
     .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 900px) {
       .bento-grid { grid-template-columns: 1.35fr 1fr 1fr; }
       .bento-large { grid-row: span 2; }
     }
-    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .bento-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .bento-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
     .bento-card p { font-size: 14px; color: var(--muted); }
-    .chat-mock { background: rgba(11, 13, 16, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .chat-img { width: 100%; height: 140px; object-fit: cover; border-radius: 9px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .chat-bubble { background: #1B2028; border-radius: 12px; padding: 12px; font-size: 13px; margin-bottom: 8px; }
-    .chat-time { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; }
+    .phone-mock {
+      background: rgba(10, 12, 16, 0.85); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 14px;
+    }
+    .msg-in {
+      background: #1E2430; border-radius: 12px; padding: 12px 14px; font-size: 13px;
+      line-height: 1.5; margin-bottom: 10px;
+    }
+    .msg-actions { display: flex; justify-content: flex-end; }
+    .msg-ok {
+      background: #22C55E; color: #0B0D10; border: none; border-radius: 9px;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
 
-    /* 6. Price List */
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    /* Price List */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .tab-btn {
-      padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
-      background: var(--glass); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--glass); color: var(--muted); border: 1px solid var(--glass-border);
+      cursor: pointer; transition: all 0.2s;
     }
     .tab-btn.active { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
     .price-list { display: flex; flex-direction: column; gap: 10px; }
-    .price-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; }
-    .price-info { flex: 1 1 280px; }
-    .price-name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+    .price-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 18px 20px;
+    }
+    .price-name { font-weight: 700; font-size: 16px; margin-bottom: 3px; }
     .price-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .price-right { display: flex; align-items: center; gap: 16px; }
+    .price-right { display: flex; align-items: center; gap: 14px; }
     .price-val { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--accent); }
 
-    /* 7. Reviews & Map */
-    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 900px) { .loc-grid { grid-template-columns: 1fr 1.15fr; } }
-    .reviews-col { display: flex; flex-direction: column; gap: 14px; }
-    .review-card { padding: 20px; }
-    .review-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
-    .review-stars { color: var(--accent); font-family: var(--mono); }
-    .map-card { overflow: hidden; display: flex; flex-direction: column; }
-    .map-frame { width: 100%; height: 320px; border: 0; filter: invert(90%) hue-rotate(180deg) contrast(92%); }
-    .map-footer { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+    /* Quiz */
+    .quiz-card { padding: 28px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .chip {
+      padding: 10px 15px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.2s;
+    }
+    .chip.active { background: rgba(255, 90, 31, 0.2); border-color: var(--accent); color: var(--accent); }
+    .quiz-inputs { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .quiz-inputs { grid-template-columns: 1fr 1fr; } }
+    .input {
+      width: 100%; padding: 13px 16px; border-radius: 11px;
+      background: rgba(10, 12, 16, 0.8); border: 1px solid var(--glass-border);
+      color: var(--text); font-family: var(--sans); font-size: 15px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
 
-    /* 8. Commercial Footer */
+    /* Location */
+    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .loc-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .map-box { overflow: hidden; }
+    .map-frame { width: 100%; height: 320px; border: 0; display: block; }
+    .contact-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+
+    /* Footer */
     .footer {
-      margin-top: 32px; padding: 42px 0;
-      background: rgba(11, 13, 16, 0.88);
+      border-top: 1px solid var(--glass-border);
+      background: rgba(10, 12, 16, 0.88);
       backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
+      padding: 44px 0 36px;
+      margin-top: 32px;
     }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-    @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
-    .footer-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 12px; }
+    @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; } }
+    .footer h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
     .pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .pay-badge {
       padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text);
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
     }
-    .footer-links { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-    .footer-link { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; text-align: left; font: inherit; }
-    .disclaimer { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+    .footer-link { color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 14px; }
+    .legal-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 
-    /* Privacy Modal */
+    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto;
-      padding: 28px; position: relative;
-    }
+    .modal-box { max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 26px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-close {
-      position: absolute; top: 16px; right: 16px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
-      color: var(--text); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
+      background: rgba(255,255,255,0.1); border: 0; color: #FFF;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
     }
 
-    /* 9. Mobile Sticky Bar */
+    /* Mobile Sticky Bar */
     .mobile-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 10px 12px; background: rgba(11, 13, 16, 0.94);
-      backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      padding: 10px 12px; background: rgba(10, 12, 16, 0.94);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--glass-border);
     }
     @media (min-width: 768px) { .mobile-bar { display: none; } }
     .mobile-bar a {
-      text-align: center; padding: 10px 6px; border-radius: 9px;
-      font-size: 13px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
     }
     .mobile-bar a.call { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
   </style>
 </head>
 <body>
 
-  <!-- 1. Sticky Header -->
+  <!-- Header -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#" class="logo">
-        <span class="logo-img-wrap">
-          <img
-            src="https://avatars.mds.yandex.net/get-altay/10766816/2a0000018b3c3c9f5b7a5e8f8b1c0d1e2f3a/orig"
-            alt="Логотип Форсаж Авто"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
-        </span>
+      <a href="#" class="brand">
+        <img
+          src="https://avatars.mds.yandex.net/get-altay/10766816/2a0000018b3c3c9f5b7a5e8f8b1c0d1e2f3a/orig"
+          alt="Форсаж Авто"
+          class="brand-logo"
+          onerror="this.outerHTML='<svg class=\'brand-logo\' viewBox=\'0 0 44 44\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'44\' height=\'44\' rx=\'10\' fill=\'#13161C\'/><path d=\'M11 28L16 16H33L30 22H20L18.5 28H11Z\' fill=\'#FF5A1F\'/><circle cx=\'29\' cy=\'28\' r=\'3\' fill=\'#F8FAFC\'/></svg>'"
+        />
         <span>Форсаж Авто</span>
       </a>
-      <div class="header-meta">
-        <span class="badge">с. Ново-Талицы, ул. Радужная, с1</span>
-        <span class="badge"><span class="dot-live"></span>Открыто • Запись на сегодня</span>
+      <div class="header-badges">
+        <span class="pill">с. Ново-Талицы, ул. Радужная, с1</span>
+        <span class="pill"><span class="dot-live"></span>Открыто • Запись на сегодня</span>
       </div>
       <a href="tel:+79022425012" class="header-phone">+7 (902) 242-50-12</a>
     </div>
   </header>
 
-  <!-- 2. Hero -->
+  <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-eyebrow">Автотехцентр • Ново-Талицы</div>
-        <h1>Ремонт подвески и&nbsp;восстановление шаровых опор SGR с&nbsp;экономией до&nbsp;<span class="mono">60%</span></h1>
+        <div class="eyebrow">Автотехцентр • Более 10 лет опыта</div>
+        <h1>Восстановление шаровых опор <span>SGR</span> и&nbsp;ремонт авто с&nbsp;экономией до&nbsp;<span class="mono">60%</span></h1>
         <p class="hero-sub">
-          Более 10 лет опыта. Собственный магазин автозапчастей при сервисе, шиномонтаж, обслуживание легковых иномарок, ВАЗ и коммерческого транспорта.
+          Собственный магазин автозапчастей при сервисе, шиномонтаж и обслуживание легковых иномарок, ВАЗ и коммерческого транспорта в Ново-Талицах.
         </p>
         <div class="hero-actions">
-          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость ремонта</a>
-          <a href="https://wa.me/79022425012" target="_blank" rel="noopener" class="btn btn-secondary">Написать в WhatsApp</a>
-          <a href="https://t.me/+79022425012" target="_blank" rel="noopener" class="btn btn-secondary">Telegram</a>
+          <a href="#calculator" class="btn btn-primary">Рассчитать ремонт за 3 минуты</a>
+          <a href="https://wa.me/79022425012" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp / Telegram</a>
         </div>
       </div>
 
-      <div class="card dash-card">
-        <div class="dash-top">
-          <span class="dash-title">Приборная панель сервиса</span>
-          <span class="rating-pill">★ 4.9 Яндекс.Карты</span>
+      <div class="glass telemetry">
+        <div class="tel-head">
+          <span class="tel-title">Телеметрия сервиса</span>
+          <span class="stars">★★★★★ 4.9</span>
         </div>
-        <div class="dash-metrics">
-          <div class="metric-box">
-            <div class="metric-val">10+ лет</div>
-            <div class="metric-lbl">опыта работы</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">~30 мин</div>
-            <div class="metric-lbl">диагностика</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">до 60%</div>
-            <div class="metric-lbl">экономия SGR</div>
-          </div>
-        </div>
-        <div class="dash-note">
+        <div class="tel-live">
           <span class="dot-live"></span>
-          <span>Ост. Совхоз Тепличный • Запчасти в наличии на месте</span>
+          <span>2 подъемника свободны сейчас</span>
         </div>
+        <div class="tel-grid">
+          <div class="tel-box">
+            <div class="tel-val">03:00</div>
+            <div class="tel-lbl">мин ответ мастера</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-val">10+</div>
+            <div class="tel-lbl">лет опыта</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-val">-60%</div>
+            <div class="tel-lbl">экономия SGR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-item">Toyota</span><span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span>
+        <span class="marquee-item">Volkswagen</span><span class="marquee-item">Skoda</span><span class="marquee-item">BMW</span>
+        <span class="marquee-item">Mercedes-Benz</span><span class="marquee-item">Lada / ВАЗ</span><span class="marquee-item">Chery</span>
+        <span class="marquee-item">Geely</span><span class="marquee-item">Haval</span><span class="marquee-item">Renault</span>
+        <span class="marquee-item">Toyota</span><span class="marquee-item">Kia</span><span class="marquee-item">Hyundai</span>
+        <span class="marquee-item">Volkswagen</span><span class="marquee-item">Skoda</span><span class="marquee-item">BMW</span>
+        <span class="marquee-item">Mercedes-Benz</span><span class="marquee-item">Lada / ВАЗ</span><span class="marquee-item">Chery</span>
+        <span class="marquee-item">Geely</span><span class="marquee-item">Haval</span><span class="marquee-item">Renault</span>
       </div>
     </div>
   </section>
 
-  <!-- 3. Interactive Node Inspector -->
+  <!-- Interactive Inspector -->
   <section id="inspector">
     <div class="container">
       <div class="sec-head">
-        <h2>Инспектор узлов авто</h2>
-        <p>Выберите узел, чтобы узнать, что именно проверит мастер при диагностике</p>
+        <h2>Инспектор узлов автомобиля</h2>
+        <p>Выберите узел — посмотрите, что именно проверит мастер и сколько это займёт</p>
       </div>
       <div class="inspector-grid">
-        <div class="inspector-tabs" id="nodeTabs">
-          <button type="button" class="node-tab active" data-node="suspension"><span>Подвеска и ходовая</span><span class="mono">~30 мин</span></button>
-          <button type="button" class="node-tab" data-node="engine"><span>Двигатель и КПП</span><span class="mono">~40 мин</span></button>
-          <button type="button" class="node-tab" data-node="electric"><span>Автоэлектрика</span><span class="mono">~30 мин</span></button>
-          <button type="button" class="node-tab" data-node="brakes"><span>Тормозная система</span><span class="mono">~25 мин</span></button>
-          <button type="button" class="node-tab" data-node="to"><span>Плановое ТО</span><span class="mono">~40 мин</span></button>
+        <div class="zone-list" id="zoneList">
+          <button type="button" class="zone-btn active" data-zone="0">1. Ходовая и подвеска (SGR) <span>→</span></button>
+          <button type="button" class="zone-btn" data-zone="1">2. Двигатель и ГРМ <span>→</span></button>
+          <button type="button" class="zone-btn" data-zone="2">3. АКПП / МКПП <span>→</span></button>
+          <button type="button" class="zone-btn" data-zone="3">4. Автоэлектрика и диагностика <span>→</span></button>
+          <button type="button" class="zone-btn" data-zone="4">5. Плановое ТО и масла <span>→</span></button>
         </div>
-        <div class="card inspector-detail" id="inspectorDetail">
+
+        <div class="glass inspector-panel" id="inspectorPanel">
           <div>
-            <div class="inspector-head">
-              <h3 id="nodeTitle">Подвеска и ходовая</h3>
-              <span class="rating-pill" id="nodeTime">~30 мин</span>
+            <h3 id="inspTitle" style="font-size: 22px; font-weight: 800;">Ходовая и подвеска (SGR)</h3>
+            <div class="insp-meta">
+              <span class="insp-badge" id="inspTime">~30 мин</span>
+              <span class="insp-badge" id="inspPrice">от 700 ₽</span>
             </div>
-            <ul class="inspector-list" id="nodeList" style="margin-top: 18px;">
-              <li>Люфт шаровых опор и возможность восстановления по SGR</li>
-              <li>Состояние сайлентблоков, рычагов и втулок стабилизатора</li>
-              <li>Проверка амортизаторов, опорных подшипников и пружин</li>
-              <li>Оценка ступичных подшипников и ШРУСов</li>
+            <ul class="checklist" id="inspList">
+              <li>Проверка люфта шаровых опор и рулевых наконечников</li>
+              <li>Оценка возможности восстановления по технологии SGR (2 000 ₽)</li>
+              <li>Осмотр сайлентблоков, рычагов и стоек стабилизатора</li>
+              <li>Диагностика амортизаторов, ступичных подшипников и тормозов</li>
             </ul>
           </div>
           <div>
-            <button type="button" class="btn btn-primary" onclick="bookNode()">Записаться на проверку этого узла</button>
+            <button type="button" class="btn btn-primary" onclick="bookZone()">Записаться на проверку этого узла</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Interactive Quiz Calculator -->
-  <section id="calculator">
-    <div class="container">
-      <div class="sec-head">
-        <h2>Рассчитать стоимость и записаться</h2>
-        <p>Выберите симптом или услугу — мы подготовим точное сообщение мастеру</p>
-      </div>
-      <div class="card quiz-card">
-        <div class="tags-wrap" id="symptomTags">
-          <button type="button" class="tag-btn active" data-tag="Стук в подвеске">Стук в подвеске</button>
-          <button type="button" class="tag-btn" data-tag="Плановое ТО">Плановое ТО</button>
-          <button type="button" class="tag-btn" data-tag="Горит Check Engine">Горит Check Engine</button>
-          <button type="button" class="tag-btn" data-tag="Проблемы с КПП/ДВС">Проблемы с КПП/ДВС</button>
-          <button type="button" class="tag-btn" data-tag="Тормозная система">Тормозная система</button>
-          <button type="button" class="tag-btn" data-tag="Свой вариант">Свой вариант</button>
-        </div>
-        <div class="quiz-fields">
-          <input type="text" id="carInput" class="input" placeholder="Марка и модель авто (например, Kia Rio / Lada Vesta)" />
-          <input type="text" id="contactInput" class="input" placeholder="Ваш телефон или имя для связи" />
-        </div>
-        <div class="quiz-actions">
-          <button type="button" class="btn btn-primary" onclick="sendQuiz('wa')">Отправить в WhatsApp</button>
-          <button type="button" class="btn btn-secondary" onclick="sendQuiz('tg')">Отправить в Telegram</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Bento Grid -->
+  <!-- Bento Grid -->
   <section>
     <div class="container">
       <div class="sec-head">
-        <h2>Почему нам доверяют автомобиль</h2>
-        <p>Прозрачный сервис без навязанных услуг и лишних поездок за деталями</p>
+        <h2>Прозрачный сервис без сюрпризов</h2>
+        <p>Показываем проблему на подъемнике и согласуем смету до начала ремонта</p>
       </div>
       <div class="bento-grid">
-        <div class="card bento-card bento-large">
+        <div class="glass bento-card bento-large">
           <div>
-            <h3>Фото и видео с подъемника до замены</h3>
-            <p>Присылаем отчёт неисправности в мессенджер до начала работ — вы сами видите состояние детали.</p>
+            <h3>Видео-отчёт с подъемника в мессенджер</h3>
+            <p>Вы видите реальное состояние деталей до замены и сами принимаете решение.</p>
           </div>
-          <div class="chat-mock">
-            <img class="chat-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80" alt="Диагностика на подъемнике" />
-            <div class="chat-bubble">
-              Здравствуйте! Посмотрели подвеску: люфт правой шаровой, остальное в норме. Можем восстановить на станке SGR за <span class="mono">2 000 ₽</span> (~45 мин). Делаем?
+          <div class="phone-mock">
+            <div class="msg-in">
+              Добрый день! Подняли авто, люфт в шаровой и износ колодок 85%. Прикрепляю видео с подъемника. Стоимость запчастей и работы — <span class="mono">4 200 ₽</span>. Согласовываем?
             </div>
-            <div class="chat-time">Мастер-приёмщик • 14:12</div>
+            <div class="msg-actions">
+              <button type="button" class="msg-ok" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Да, делаем</button>
+            </div>
           </div>
         </div>
 
-        <div class="card bento-card">
+        <div class="glass bento-card">
           <div>
-            <h3>Станок SGR</h3>
-            <p>Профессиональное восстановление шаровых опор без покупки дорогого рычага в сборе.</p>
+            <h3>Фиксированная смета</h3>
+            <p>Называем точную стоимость до старта работ. Никаких скрытых доплат при выдаче авто.</p>
           </div>
-          <div class="mono" style="color: var(--accent); font-weight: 700;">2 000 ₽ • ~45 мин</div>
+          <div class="mono" style="color: var(--accent); font-weight: 700;">100% прозрачность</div>
         </div>
 
-        <div class="card bento-card">
+        <div class="glass bento-card">
           <div>
-            <h3>Свой магазин запчастей</h3>
-            <p>Подбор и продажа деталей со своего склада при сервисе — по ценам магазина.</p>
+            <h3>Свой склад запчастей</h3>
+            <p>Подбор и продажа автозапчастей при сервисе по ценам магазина — без наценок и ожидания.</p>
           </div>
           <div class="mono" style="color: var(--accent); font-weight: 700;">~15 мин подбор</div>
         </div>
 
-        <div class="card bento-card">
+        <div class="glass bento-card">
           <div>
-            <h3>Честная смета до ремонта</h3>
-            <p>Фиксируем стоимость и сроки до начала работ. Без скрытых доплат.</p>
+            <h3>Гарантия по заказ-наряду</h3>
+            <p>Официальная гарантия на выполненные работы и установленные детали.</p>
           </div>
           <div class="mono" style="color: var(--muted);">Иномарки • ВАЗ • Коммерция</div>
-        </div>
-
-        <div class="card bento-card">
-          <div>
-            <h3>Гарантия на работы</h3>
-            <p>Отвечаем за результат по каждому узлу: от экспресс-ТО до ремонта ДВС и КПП.</p>
-          </div>
-          <div class="mono" style="color: var(--muted);">Опыт 10+ лет</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. Price List -->
+  <!-- Price List -->
   <section id="prices">
     <div class="container">
       <div class="sec-head">
         <h2>Прайс-лист и тайминги</h2>
-        <p>Нажмите «Выбрать», чтобы подставить услугу в заявку</p>
+        <p>Нажмите «+ В расчет», чтобы сразу подставить услугу в заявку</p>
       </div>
       <div class="tabs" id="priceTabs">
         <button type="button" class="tab-btn active" data-cat="all">Все услуги</button>
-        <button type="button" class="tab-btn" data-cat="suspension">Подвеска и SGR</button>
-        <button type="button" class="tab-btn" data-cat="engine">ТО и ДВС/КПП</button>
-        <button type="button" class="tab-btn" data-cat="tires">Шиномонтаж и запчасти</button>
+        <button type="button" class="tab-btn" data-cat="special">Спецпредложения</button>
+        <button type="button" class="tab-btn" data-cat="chassis">Ходовая и тормоза</button>
+        <button type="button" class="tab-btn" data-cat="engine">Двигатель и ТО</button>
+        <button type="button" class="tab-btn" data-cat="tires">Шиномонтаж</button>
       </div>
       <div class="price-list" id="priceList">
-        <div class="card price-row" data-cat="suspension">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="special chassis">
+          <div>
             <div class="price-name">Восстановление шаровых опор на станке (SGR)</div>
             <div class="price-time">~45 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">2 000 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Восстановление шаровых опор (SGR)')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Восстановление шаровых опор (SGR)')">+ В расчет</button>
           </div>
         </div>
-        <div class="card price-row" data-cat="suspension">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="chassis">
+          <div>
             <div class="price-name">Диагностика подвески и ходовой части</div>
             <div class="price-time">~30 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">от 700 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Диагностика подвески и ходовой части')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Диагностика подвески')">+ В расчет</button>
           </div>
         </div>
-        <div class="card price-row" data-cat="engine">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="engine">
+          <div>
             <div class="price-name">Экспресс-замена масла и фильтров (ТО)</div>
             <div class="price-time">~40 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">от 800 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Экспресс-замена масла и фильтров (ТО)')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Плановое ТО')">+ В расчет</button>
           </div>
         </div>
-        <div class="card price-row" data-cat="tires">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="tires">
+          <div>
             <div class="price-name">Сезонный шиномонтаж и балансировка</div>
             <div class="price-time">~40 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">от 1 400 ₽</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Сезонный шиномонтаж и балансировка')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Шиномонтаж')">+ В расчет</button>
           </div>
         </div>
-        <div class="card price-row" data-cat="engine">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="engine chassis">
+          <div>
             <div class="price-name">Ремонт двигателя, КПП и тормозной системы</div>
             <div class="price-time">~120 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">по прайсу</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Ремонт двигателя, КПП и тормозной системы')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Ремонт ДВС / КПП / тормозов')">+ В расчет</button>
           </div>
         </div>
-        <div class="card price-row" data-cat="tires">
-          <div class="price-info">
+        <div class="glass price-row" data-cat="special">
+          <div>
             <div class="price-name">Подбор и продажа автозапчастей со своего склада</div>
             <div class="price-time">~15 мин</div>
           </div>
           <div class="price-right">
             <span class="price-val">цены магазина</span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Подбор и продажа автозапчастей')">Выбрать</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('Подбор запчастей')">+ В расчет</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Reviews & Location -->
+  <!-- Quiz Calculator -->
+  <section id="calculator">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Квиз-калькулятор заявки</h2>
+        <p>Отметьте симптом или услугу — сформируем готовое сообщение мастеру</p>
+      </div>
+      <div class="glass quiz-card">
+        <div class="chips" id="quizChips">
+          <button type="button" class="chip active" data-val="Стук на кочках">Стук на кочках</button>
+          <button type="button" class="chip" data-val="Плановое ТО">Плановое ТО</button>
+          <button type="button" class="chip" data-val="Горит Check">Горит Check</button>
+          <button type="button" class="chip" data-val="Вибрация / тормоза">Вибрация / тормоза</button>
+          <button type="button" class="chip" data-val="Шиномонтаж">Шиномонтаж</button>
+          <button type="button" class="chip" data-val="Подбор запчастей">Подбор запчастей</button>
+        </div>
+        <div class="quiz-inputs">
+          <input type="text" id="carModel" class="input" placeholder="Марка и модель авто (например, Kia Rio / Lada Vesta)" />
+          <input type="text" id="userContact" class="input" placeholder="Ваш телефон или @telegram" />
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="submitQuiz('wa')">Отправить в WhatsApp</button>
+          <button type="button" class="btn btn-secondary" onclick="submitQuiz('tg')">Отправить в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
   <section>
     <div class="container">
       <div class="sec-head">
-        <h2>Отзывы и расположение</h2>
+        <h2>Как нас найти</h2>
         <p>Ивановская обл., с. Ново-Талицы, ул. Радужная, с1 (ост. Совхоз Тепличный)</p>
       </div>
       <div class="loc-grid">
-        <div class="reviews-col">
-          <div class="card review-card">
-            <div class="review-head">
-              <strong>Алексей М.</strong>
-              <span class="review-stars">★★★★★</span>
-            </div>
-            <p style="font-size: 14px; color: var(--muted);">Восстанавливал шаровую по SGR на кроссовере — сэкономил больше половины стоимости нового рычага. Сделали за 45 минут, всё показали на подъемнике.</p>
-          </div>
-          <div class="card review-card">
-            <div class="review-head">
-              <strong>Дмитрий К.</strong>
-              <span class="review-stars">★★★★★</span>
-            </div>
-            <p style="font-size: 14px; color: var(--muted);">Удобно, что свой магазин запчастей прямо в сервисе. Приехал на ТО и замену колодок — всё оказалось в наличии, не пришлось ждать доставку.</p>
-          </div>
-          <div class="card review-card">
-            <div class="review-head">
-              <strong>Сергей В.</strong>
-              <span class="review-stars">★★★★★</span>
-            </div>
-            <p style="font-size: 14px; color: var(--muted);">Переобувался на зиму и делал диагностику ходовой. Быстро, без очередей по записи, адекватные цены.</p>
-          </div>
+        <div class="glass map-box">
+          <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?oid=105771145717" loading="lazy" title="Яндекс.Карта Форсаж Авто"></iframe>
         </div>
-
-        <div class="card map-card">
-          <iframe
-            class="map-frame"
-            src="https://yandex.ru/map-widget/v1/?oid=105771145717"
-            loading="lazy"
-            title="Карта проезда Автотехцентр Форсаж Авто"
-          ></iframe>
-          <div class="map-footer">
-            <span style="font-size: 13px; color: var(--muted);">ул. Радужная, с1 • ост. Совхоз Тепличный</span>
-            <a href="https://yandex.ru/maps/?oid=105771145717" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Построить маршрут</a>
+        <div class="glass contact-card">
+          <div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">Автотехцентр «Форсаж Авто»</h3>
+            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Адрес:</strong> с. Ново-Талицы, ул. Радужная, с1</p>
+            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Ориентир:</strong> ост. Совхоз Тепличный</p>
+            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 8px;"><strong>Телефон:</strong> <a href="tel:+79022425012" class="mono" style="color: var(--accent);">+7 (902) 242-50-12</a></p>
+            <p style="font-size: 14px; color: #CBD5E1;"><strong>Режим:</strong> Ежедневно, запись на сегодня</p>
           </div>
+          <a href="https://yandex.ru/maps/?oid=105771145717" target="_blank" rel="noopener" class="btn btn-primary">Построить маршрут в Яндекс.Картах</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Commercial Footer -->
+  <!-- Commercial Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <div class="logo" style="margin-bottom: 10px;">Автотехцентр «Форсаж Авто»</div>
-        <p style="font-size: 14px; color: var(--muted); margin-bottom: 6px;">Ивановская обл., с. Ново-Талицы, ул. Радужная, с1 (ост. Совхоз Тепличный)</p>
-        <p style="font-size: 14px; color: var(--muted);">График: ежедневно, <span class="mono">09:00 – 20:00</span></p>
+        <h4>Автотехцентр «Форсаж Авто»</h4>
+        <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 6px;">Ивановская обл., с. Ново-Талицы, ул. Радужная, с1</p>
+        <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 6px;">Ежедневно • Открыто • Запись на сегодня</p>
+        <a href="tel:+79022425012" class="mono" style="color: var(--accent); font-weight: 700;">+7 (902) 242-50-12</a>
       </div>
 
       <div>
-        <div class="footer-title">Способы оплаты</div>
+        <h4>Способы оплаты</h4>
         <div class="pay-badges">
           <span class="pay-badge">Наличные</span>
-          <span class="pay-badge">Карты МИР / Visa / MC</span>
-          <span class="pay-badge">СБП по QR-коду</span>
+          <span class="pay-badge">МИР / Visa / MasterCard</span>
+          <span class="pay-badge">Оплата по СБП (QR)</span>
           <span class="pay-badge">Безналичный расчет для юрлиц</span>
         </div>
       </div>
 
-      <div class="footer-links">
-        <div class="footer-title">Документы и ссылки</div>
-        <button type="button" class="footer-link" onclick="document.getElementById('privacyModal').classList.add('open')">Политика конфиденциальности</button>
-        <a href="https://yandex.ru/maps/?oid=105771145717" target="_blank" rel="noopener" class="footer-link">Карточка организации на Яндекс.Картах</a>
-        <p class="disclaimer">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+      <div>
+        <h4>Документы и ссылки</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <span class="footer-link" onclick="document.getElementById('policyModal').classList.add('open')">Политика конфиденциальности (152-ФЗ)</span>
+          <a href="https://yandex.ru/maps/?oid=105771145717" target="_blank" rel="noopener" class="footer-link">Карточка организации в Яндекс.Картах</a>
+        </div>
+        <p class="legal-note">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
       </div>
     </div>
   </footer>
 
-  <!-- Privacy Modal (152-ФЗ) -->
-  <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="card modal-box">
-      <button type="button" class="modal-close" onclick="document.getElementById('privacyModal').classList.remove('open')">×</button>
-      <h3 style="margin-bottom: 14px;">Политика обработки персональных данных (152-ФЗ)</h3>
-      <p style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">
-        Настоящая политика составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных пользователей сайта Автотехцентра «Форсаж Авто».
-      </p>
-      <p style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">
-        1. Оператор обрабатывает данные (имя, номер телефона, марка и модель автомобиля), которые пользователь добровольно указывает при заполнении форм обратной связи или при переходе в мессенджеры WhatsApp/Telegram.
-      </p>
-      <p style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">
-        2. Цель обработки: запись на диагностику и ремонт автомобиля, расчёт предварительной стоимости работ и подбор запчастей.
-      </p>
-      <p style="font-size: 14px; color: var(--muted);">
-        3. Персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Пользователь может отозвать согласие на обработку данных, обратившись по телефону +7 (902) 242-50-12.
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="glass modal-box">
+      <div class="modal-head">
+        <h3 style="font-size: 18px; font-weight: 800;">Политика конфиденциальности (152-ФЗ)</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('policyModal').classList.remove('open')">×</button>
+      </div>
+      <p style="font-size: 13px; color: #CBD5E1; line-height: 1.6;">
+        Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных Автотехцентром «Форсаж Авто» (Ивановская обл., с. Ново-Талицы, ул. Радужная, с1).<br><br>
+        Оператор обрабатывает персональные данные (имя, номер телефона, марка и модель автомобиля) исключительно в целях обратной связи, расчёта стоимости ремонта и записи на обслуживание. Данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Отправляя заявку через мессенджер или по телефону, пользователь выражает согласие на обработку указанных данных.
       </p>
     </div>
   </div>
 
-  <!-- 9. Mobile Sticky Action Bar -->
+  <!-- Mobile Sticky Bar -->
   <nav class="mobile-bar">
     <a href="tel:+79022425012" class="call">Позвонить</a>
     <a href="https://wa.me/79022425012" target="_blank" rel="noopener">WhatsApp</a>
@@ -678,102 +662,109 @@
   </nav>
 
   <script>
-    const nodeData = {
-      suspension: {
-        title: 'Подвеска и ходовая',
+    const zones = [
+      {
+        title: '1. Ходовая и подвеска (SGR)',
         time: '~30 мин',
+        price: 'от 700 ₽',
         items: [
-          'Люфт шаровых опор и возможность восстановления по SGR',
-          'Состояние сайлентблоков, рычагов и втулок стабилизатора',
-          'Проверка амортизаторов, опорных подшипников и пружин',
-          'Оценка ступичных подшипников и ШРУСов'
+          'Проверка люфта шаровых опор и рулевых наконечников',
+          'Оценка возможности восстановления по технологии SGR (2 000 ₽)',
+          'Осмотр сайлентблоков, рычагов и стоек стабилизатора',
+          'Диагностика амортизаторов, ступичных подшипников и тормозов'
         ]
       },
-      engine: {
-        title: 'Двигатель и КПП',
-        time: '~40 мин',
+      {
+        title: '2. Двигатель и ГРМ',
+        time: '~45 мин',
+        price: 'от 1 000 ₽',
         items: [
           'Компьютерная диагностика ошибок ЭБУ и датчиков',
-          'Проверка герметичности сальников, прокладок и патрубков',
-          'Осмотр состояния ремней/цепи ГРМ и приводных роликов',
-          'Контроль уровня и состояния масла в ДВС и трансмиссии'
+          'Проверка состояния ремня / цепи ГРМ и роликов',
+          'Осмотр течей масла, антифриза и прокладок',
+          'Оценка компрессии, свечей зажигания и работы форсунок'
         ]
       },
-      electric: {
-        title: 'Автоэлектрика',
-        time: '~30 мин',
-        items: [
-          'Сканирование блоков управления и сброс ошибок',
-          'Проверка АКБ, генератора и стартера под нагрузкой',
-          'Диагностика цепей освещения, датчиков ABS и подушек',
-          'Поиск утечек тока и неисправностей проводки'
-        ]
-      },
-      brakes: {
-        title: 'Тормозная система',
-        time: '~25 мин',
-        items: [
-          'Замер остаточной толщины тормозных колодок и дисков',
-          'Проверка герметичности тормозных шлангов и трубок',
-          'Оценка работы суппортов и направляющих',
-          'Проверка уровня и температуры кипения тормозной жидкости'
-        ]
-      },
-      to: {
-        title: 'Плановое ТО',
+      {
+        title: '3. АКПП / МКПП',
         time: '~40 мин',
+        price: 'от 900 ₽',
+        items: [
+          'Проверка уровня и состояния трансмиссионного масла',
+          'Компьютерное чтение ошибок блока управления КПП',
+          'Осмотр сальников приводов и подушек крепления',
+          'Тест работы сцепления и переключения передач'
+        ]
+      },
+      {
+        title: '4. Автоэлектрика и диагностика',
+        time: '~30 мин',
+        price: 'от 800 ₽',
+        items: [
+          'Сканирование всех электронных блоков управления',
+          'Проверка АКБ, генератора и стартера под нагрузкой',
+          'Поиск утечек тока и неисправностей проводки',
+          'Диагностика датчиков ABS, ESP и климат-контроля'
+        ]
+      },
+      {
+        title: '5. Плановое ТО и масла',
+        time: '~40 мин',
+        price: 'от 800 ₽',
         items: [
           'Замена моторного масла и масляного фильтра',
-          'Замена воздушного и салонного фильтров',
-          'Проверка всех технических жидкостей и антифриза',
+          'Замена воздушного, салонного и топливного фильтров',
+          'Проверка уровня всех технических жидкостей',
           'Подбор расходников со своего склада при сервисе'
         ]
       }
-    };
+    ];
 
-    let currentNodeTitle = 'Подвеска и ходовая';
-    document.querySelectorAll('#nodeTabs .node-tab').forEach(btn => {
+    let currentZoneTitle = zones[0].title;
+    const zoneBtns = document.querySelectorAll('#zoneList .zone-btn');
+    zoneBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#nodeTabs .node-tab').forEach(b => b.classList.remove('active'));
+        zoneBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const data = nodeData[btn.dataset.node];
-        currentNodeTitle = data.title;
-        document.getElementById('nodeTitle').textContent = data.title;
-        document.getElementById('nodeTime').textContent = data.time;
-        document.getElementById('nodeList').innerHTML = data.items.map(i => `<li>${i}</li>`).join('');
+        const z = zones[Number(btn.dataset.zone)];
+        currentZoneTitle = z.title;
+        document.getElementById('inspTitle').textContent = z.title;
+        document.getElementById('inspTime').textContent = z.time;
+        document.getElementById('inspPrice').textContent = z.price;
+        document.getElementById('inspList').innerHTML = z.items.map(i => `<li>${i}</li>`).join('');
       });
     });
 
-    function bookNode() {
-      selectService(`Проверка узла: ${currentNodeTitle}`);
-    }
-
-    let selectedTag = 'Стук в подвеске';
-    const tagButtons = document.querySelectorAll('#symptomTags .tag-btn');
-    tagButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tagButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedTag = btn.dataset.tag;
+    let selectedSymptom = 'Стук на кочках';
+    const chips = document.querySelectorAll('#quizChips .chip');
+    chips.forEach(c => {
+      c.addEventListener('click', () => {
+        chips.forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        selectedSymptom = c.dataset.val;
       });
     });
 
-    function selectService(serviceName) {
-      selectedTag = serviceName;
-      tagButtons.forEach(b => b.classList.remove('active'));
-      const match = Array.from(tagButtons).find(b => b.dataset.tag === serviceName);
+    function addToCalc(name) {
+      selectedSymptom = name;
+      chips.forEach(x => x.classList.remove('active'));
+      const match = Array.from(chips).find(x => x.dataset.val === name);
       if (match) match.classList.add('active');
       document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function sendQuiz(channel) {
-      const car = document.getElementById('carInput').value.trim() || 'не указано';
-      const contact = document.getElementById('contactInput').value.trim() || 'не указан';
-      const text = `Здравствуйте! Заявка в Форсаж Авто:%0A• Проблема/услуга: ${encodeURIComponent(selectedTag)}%0A• Автомобиль: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
-      if (channel === 'wa') {
+    function bookZone() {
+      addToCalc(currentZoneTitle);
+    }
+
+    function submitQuiz(ch) {
+      const car = document.getElementById('carModel').value.trim() || 'не указано';
+      const contact = document.getElementById('userContact').value.trim() || 'не указан';
+      const text = `Здравствуйте! Заявка в Форсаж Авто:%0A• Услуга/симптом: ${encodeURIComponent(selectedSymptom)}%0A• Авто: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
+      if (ch === 'wa') {
         window.open(`https://wa.me/79022425012?text=${text}`, '_blank');
       } else {
-        window.open(`https://t.me/+79022425012`, '_blank');
+        window.open('https://t.me/+79022425012', '_blank');
       }
     }
 
@@ -785,7 +776,8 @@
         tab.classList.add('active');
         const cat = tab.dataset.cat;
         priceRows.forEach(row => {
-          row.style.display = (cat === 'all' || row.dataset.cat === cat) ? 'flex' : 'none';
+          const cats = row.dataset.cat.split(' ');
+          row.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
         });
       });
     });
