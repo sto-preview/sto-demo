@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автотехцентр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #0EA5E9;
+      --accent-glow: rgba(14, 165, 233, 0.25);
+      --bg-photo: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85');
+      --glass: rgba(15, 19, 26, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); color: var(--text); line-height: 1.55;
+      background:
+        linear-gradient(180deg, rgba(10, 12, 16, 0.65) 0%, rgba(10, 12, 16, 0.76) 50%, rgba(10, 12, 16, 0.86) 100%),
+        var(--bg-photo) center/cover fixed no-repeat;
+      min-height: 100vh; padding-bottom: 72px; -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+
+    .glass {
+      background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 18px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass:hover { border-color: var(--accent); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 26px var(--accent-glow); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 11px; font-weight: 700; font-size: 15px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease; font-family: var(--sans);
+    }
+    .btn-primary { background: var(--accent); color: #0B0D10; box-shadow: 0 8px 24px var(--accent-glow); }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); border-color: rgba(255, 255, 255, 0.18); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 9px; }
+
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10, 12, 16, 0.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, #161B24, #0B0D10);
+      border: 1px solid var(--accent); display: grid; place-items: center;
+      font-family: var(--mono); font-weight: 800; color: var(--accent); flex-shrink: 0;
+    }
+    .header-badges { display: none; align-items: center; gap: 10px; }
+    @media (min-width: 960px) { .header-badges { display: flex; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 10px #22C55E; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .header-phone {
+      font-family: var(--mono); font-weight: 700; font-size: 14px; padding: 10px 15px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08); color: var(--accent); border: 1px solid var(--accent); white-space: nowrap;
+    }
+
+    .hero { padding: 52px 0 32px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.2fr 0.85fr; gap: 40px; } }
+    .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(30px, 4.3vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero-sub { font-size: 16px; color: #E2E8F0; max-width: 600px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .telemetry { padding: 24px; }
+    .tel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--glass-border); }
+    .tel-live { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); font-size: 14px; font-weight: 600; }
+    .tel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tel-box { padding: 12px 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); text-align: center; }
+    .tel-val { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--text); }
+    .tel-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .marquee-wrap { overflow: hidden; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); background: rgba(10, 12, 16, 0.65); padding: 14px 0; margin-top: 24px; }
+    .marquee-track { display: flex; gap: 40px; width: max-content; animation: marquee 26s linear infinite; }
+    .marquee-item { font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    section { padding: 54px 0; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 6px; }
+    .sec-head p { color: #CBD5E1; font-size: 15px; }
+
+    .inspector-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .inspector-grid { grid-template-columns: 0.9fr 1.1fr; } }
+    .zone-list { display: flex; flex-direction: column; gap: 10px; }
+    .zone-btn {
+      width: 100%; text-align: left; padding: 16px 18px; border-radius: 14px;
+      background: var(--glass); border: 1px solid var(--glass-border); color: var(--text);
+      font-family: var(--sans); font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .zone-btn.active { background: rgba(255, 255, 255, 0.12); border-color: var(--accent); color: var(--accent); }
+    .inspector-panel { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 14px 0 18px; }
+    .checklist li { display: flex; gap: 10px; font-size: 14px; color: #E2E8F0; }
+    .checklist li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .bento-grid { grid-template-columns: 1.35fr 1fr 1fr; } .bento-large { grid-row: span 2; } }
+    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .bento-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .bento-card p { font-size: 14px; color: var(--muted); }
+    .phone-mock { background: rgba(10, 12, 16, 0.85); border: 1px solid var(--glass-border); border-radius: 14px; padding: 14px; }
+    .msg-in { background: #1E2430; border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-bottom: 10px; }
+    .msg-ok { background: #22C55E; color: #0B0D10; border: 0; border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--glass); color: var(--muted); border: 1px solid var(--glass-border); cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+    .price-list { display: flex; flex-direction: column; gap: 10px; }
+    .price-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; }
+    .price-name { font-weight: 700; font-size: 16px; margin-bottom: 3px; }
+    .price-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .price-right { display: flex; align-items: center; gap: 14px; }
+    .price-val { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--accent); }
+
+    .quiz-card { padding: 28px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .chip { padding: 10px 15px; border-radius: 10px; font-size: 14px; font-weight: 600; background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--glass-border); cursor: pointer; }
+    .chip.active { background: rgba(255, 255, 255, 0.14); border-color: var(--accent); color: var(--accent); }
+    .quiz-inputs { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .quiz-inputs { grid-template-columns: 1fr 1fr; } }
+    .input { width: 100%; padding: 13px 16px; border-radius: 10px; background: rgba(10, 12, 16, 0.85); border: 1px solid var(--glass-border); color: var(--text); font-family: var(--sans); font-size: 15px; outline: none; }
+    .input:focus { border-color: var(--accent); }
+
+    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .loc-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .map-frame { width: 100%; height: 320px; border: 0; display: block; border-radius: 16px; }
+    .contact-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+
+    .footer { border-top: 1px solid var(--glass-border); background: rgba(10, 12, 16, 0.9); backdrop-filter: blur(16px); padding: 44px 0 36px; margin-top: 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; } }
+    .footer h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+    .pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pay-badge { padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); }
+    .footer-link { color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 14px; }
+    .legal-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 26px; }
+
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: rgba(10, 12, 16, 0.94); backdrop-filter: blur(12px); border-top: 1px solid var(--glass-border); }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .mobile-bar a { text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); }
+    .mobile-bar a.call { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo" id="hdrLogo">FM</span>
+        <span id="hdrName"></span>
+      </a>
+      <div class="header-badges">
+        <span class="pill" id="hdrAddr"></span>
+        <span class="pill" id="hdrRating"></span>
+      </div>
+      <a href="#" class="header-phone" id="hdrPhone"></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow" id="heroEyebrow"></div>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+          <a href="#" id="heroWa" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp / Telegram</a>
+        </div>
+      </div>
+      <div class="glass telemetry">
+        <div class="tel-head">
+          <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700;">Телеметрия сервиса</span>
+          <span class="mono" style="color:#FACC15;font-weight:700;" id="telRating"></span>
+        </div>
+        <div class="tel-live"><span class="dot-live"></span><span id="telStatus"></span></div>
+        <div class="tel-grid" id="telGrid"></div>
+      </div>
+    </div>
+    <div class="marquee-wrap"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </section>
+
+  <section id="inspector">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Инспектор узлов автомобиля</h2>
+        <p>Выберите узел — посмотрите чек-лист проверки, время и стоимость</p>
+      </div>
+      <div class="inspector-grid">
+        <div class="zone-list" id="zoneList"></div>
+        <div class="glass inspector-panel">
+          <div>
+            <h3 id="inspTitle" style="font-size:22px;font-weight:800;"></h3>
+            <div style="display:flex;gap:10px;margin:10px 0;">
+              <span class="pill mono" id="inspTime" style="color:var(--accent);"></span>
+              <span class="pill mono" id="inspPrice" style="color:var(--accent);"></span>
+            </div>
+            <ul class="checklist" id="inspList"></ul>
+          </div>
+          <div><button type="button" class="btn btn-primary" onclick="bookZone()">Записаться на проверку этого узла</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Прозрачный сервис без сюрпризов</h2>
+        <p>Отчёт с подъемника в мессенджер и фиксированная смета до начала работ</p>
+      </div>
+      <div class="bento-grid">
+        <div class="glass bento-card bento-large">
+          <div>
+            <h3>Фото и видео с подъемника до замены</h3>
+            <p>Вы видите реальное состояние узла до начала ремонта.</p>
+          </div>
+          <div class="phone-mock">
+            <div class="msg-in" id="bentoChatText"></div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" class="msg-ok" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Да, согласовываю</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass bento-card" id="bento1"></div>
+        <div class="glass bento-card" id="bento2"></div>
+        <div class="glass bento-card" id="bento3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Прайс-лист и тайминги</h2>
+        <p>Нажмите «+ В расчет», чтобы подставить услугу в заявку</p>
+      </div>
+      <div class="tabs" id="priceTabs"></div>
+      <div class="price-list" id="priceList"></div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Квиз-калькулятор заявки</h2>
+        <p>Отметьте симптом — сформируем готовое сообщение мастеру</p>
+      </div>
+      <div class="glass quiz-card">
+        <div class="chips" id="quizChips"></div>
+        <div class="quiz-inputs">
+          <input type="text" id="carModel" class="input" placeholder="Марка и модель авто" />
+          <input type="text" id="userContact" class="input" placeholder="Ваш телефон или @telegram" />
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="sendQuiz('wa')">Отправить в WhatsApp</button>
+          <button type="button" class="btn btn-secondary" onclick="sendQuiz('tg')">Отправить в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Локация и контакты</h2>
+        <p id="locSubtitle"></p>
+      </div>
+      <div class="loc-grid">
+        <div class="glass" style="overflow:hidden;"><iframe class="map-frame" id="mapFrame" loading="lazy"></iframe></div>
+        <div class="glass contact-card">
+          <div id="contactInfo"></div>
+          <a href="#" id="mapLink" target="_blank" rel="noopener" class="btn btn-primary">Построить маршрут в Яндекс.Картах</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div id="ftrCol1"></div>
+      <div>
+        <h4>Способы оплаты</h4>
+        <div class="pay-badges">
+          <span class="pay-badge">Наличные</span>
+          <span class="pay-badge">Карты МИР / Visa / MC</span>
+          <span class="pay-badge">Оплата по СБП (QR)</span>
+          <span class="pay-badge">Безнал для юрлиц</span>
+        </div>
+      </div>
+      <div>
+        <h4>Документы и ссылки</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <span class="footer-link" onclick="document.getElementById('policyModal').classList.add('open')">Политика конфиденциальности (152-ФЗ)</span>
+          <a href="#" id="ftrMapLink" target="_blank" rel="noopener" class="footer-link">Карточка в Яндекс.Картах</a>
+        </div>
+        <p class="legal-note">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="policyModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="glass modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:18px;font-weight:800;">Политика конфиденциальности (152-ФЗ)</h3>
+        <button type="button" style="background:rgba(255,255,255,0.1);border:0;color:#FFF;width:32px;height:32px;border-radius:8px;cursor:pointer;" onclick="document.getElementById('policyModal').classList.remove('open')">×</button>
+      </div>
+      <p id="policyText" style="font-size:13px;color:#CBD5E1;line-height:1.6;"></p>
+    </div>
+  </div>
+
+  <nav class="mobile-bar">
+    <a href="#" id="mobCall" class="call">Позвонить</a>
+    <a href="#" id="mobWa" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="#" id="mobTg" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+
+  <script>
+    /*
+     * ПРАВИЛО ВЫБОРА bgPhoto:
+     * - В приоритете: реальное фото бокса/работ из карточки Яндекс.Карт.
+     * - Для конкретной марки авто или узкой услуги bgPhoto всегда подбирается через реальный поиск по названию модели/услуги (Special:FilePath Wikimedia Commons или проверенный URL), без угадывания ID.
+     * - Специализация на марке -> строго фото этой марки:
+     *   Mazda: https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=1920&q=85
+     *   BMW: https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1920&q=85
+     *   Mercedes: https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=85
+     *   VAG/Audi: https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1920&q=85
+     * - Узкая ниша -> строго фото этой услуги:
+     *   Шиномонтаж/диски: https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=1920&q=85
+     *   Выхлоп/тюнинг: https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1920&q=85
+     *   Кузовной/детейлинг: https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1920&q=85
+     * - При отсутствии / мультибренд без привязки -> нейтральный автосервис без шильдиков:
+     *   https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=85
+     */
+    const SITE_CONFIG = {
+      name: "М7 АвтоСервис",
+      shortCode: "М7",
+      accent: "#F59E0B",
+      bgPhoto: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=85",
+      address: "г. Иваново, ул. Наговицыной-Икрянистовой, 6Д",
+      schedule: "Ежедневно по записи • Свой склад запчастей",
+      phoneDisplay: "+7 (920) 345-33-37",
+      phoneClean: "79203453337",
+      oid: "219096060141",
+      rating: "4.9 • Хорошее место 2026",
+      heroEyebrow: "★ 4.9 • Хорошее место 2026 • Иваново",
+      heroTitle: "Честный автосервис и магазин запчастей в Иваново с рейтингом 4.9",
+      heroSub: "Основательная диагностика подвески и ДВС, капитальный ремонт двигателей, замена ГРМ и заправка кондиционеров. Доставляем запчасти в бокс за 1 час.",
+      telemetryStatus: "Свой склад запчастей • Запись открыта",
+      telemetryMetrics: [
+        { val: "4.9 ★", lbl: "Яндекс.Карты" },
+        { val: "1 час", lbl: "доставка в бокс" },
+        { val: "от 250 ₽", lbl: "работы" }
+      ],
+      brands: ["Toyota", "Kia", "Hyundai", "Volkswagen", "Skoda", "Renault", "Lada", "Chery", "Geely", "Haval"],
+      bentoChat: "Здравствуйте! Провели диагностику подвески и ДВС: требуется замена стойки стабилизатора и масла. Запчасти со склада привезем за 1 час. Смета — 3 800 ₽. Согласовываем?",
+      bentoCards: [
+        { title: "Фиксированная смета", text: "Согласовываем стоимость до начала работ. Никаких скрытых доплат.", tag: "100% прозрачность" },
+        { title: "Свой склад запчастей", text: "Доставляем нужные детали прямо в бокс за 1 час по ценам магазина.", tag: "1 час доставка" },
+        { title: "Гарантия по заказ-наряду", text: "Официальная гарантия на выполненные работы и установленные детали.", tag: "Хорошее место 2026" }
+      ],
+      inspector: [
+        { title: "1. Диагностика и ТО", time: "~30 мин", price: "от 800 ₽", items: ["Компьютерная диагностика автомобиля", "Замена масла в ДВС и фильтров", "Проверка уровня всех технических жидкостей", "Осмотр приводных ремней"] },
+        { title: "2. Ходовая часть", time: "~30 мин", price: "от 750 ₽", items: ["Проверка передних амортизаторов", "Осмотр стоек и втулок стабилизатора", "Диагностика рычагов и шаровых опор", "Проверка ступичных подшипников"] },
+        { title: "3. Двигатель и ГРМ", time: "~60 мин", price: "от 250 ₽", items: ["Замена ремня ГРМ", "Замена свечей зажигания", "Оценка состояния для капремонта ДВС", "Проверка компрессии и течей"] },
+        { title: "4. Климат и кондиционер", time: "~40 мин", price: "2 000 ₽", items: ["Проверка герметичности системы", "Вакуумирование контура", "Заправка автокондиционера фреоном", "Диагностика компрессора"] },
+        { title: "5. Запчасти со склада", time: "~60 мин", price: "цены магазина", items: ["Подбор по VIN-коду автомобиля", "Оригинал и проверенные аналоги", "Доставка в бокс за 1 час", "Гарантия на детали"] }
+      ],
+      categories: [
+        { id: "all", label: "Все услуги" },
+        { id: "Диагностика и ТО", label: "Диагностика и ТО" },
+        { id: "Ходовая часть", label: "Ходовая часть" },
+        { id: "Двигатель", label: "Двигатель" },
+        { id: "Климат", label: "Климат" }
+      ],
+      services: [
+        { cat: "Диагностика и ТО", name: "Компьютерная диагностика автомобиля", time: "30 мин", price: "1 000 ₽" },
+        { cat: "Диагностика и ТО", name: "Замена масла в ДВС и фильтров", time: "40 мин", price: "800 ₽" },
+        { cat: "Ходовая часть", name: "Замена передних амортизаторов", time: "90 мин", price: "1 750 ₽" },
+        { cat: "Ходовая часть", name: "Замена стойки или втулки стабилизатора", time: "30 мин", price: "750 ₽" },
+        { cat: "Двигатель", name: "Замена ремня ГРМ", time: "180 мин", price: "6 500 ₽" },
+        { cat: "Двигатель", name: "Замена свечей зажигания", time: "25 мин", price: "250 ₽" },
+        { cat: "Двигатель", name: "Капитальный ремонт бензинового ДВС", time: "по осмотру", price: "55 000 ₽" },
+        { cat: "Климат", name: "Заправка автокондиционера", time: "40 мин", price: "2 000 ₽" }
+      ],
+      symptoms: ["Компьютерная диагностика", "Замена масла и ТО", "Стук в подвеске", "Замена ГРМ / ДВС", "Заправка кондиционера", "Подбор запчастей"]
+    };
+
+    // Apply CSS vars
+    document.documentElement.style.setProperty('--accent', SITE_CONFIG.accent);
+    document.documentElement.style.setProperty('--bg-photo', `url('${SITE_CONFIG.bgPhoto}')`);
+    document.title = `${SITE_CONFIG.name} — автотехцентр`;
+
+    // Header & Hero
+    document.getElementById('hdrLogo').textContent = SITE_CONFIG.shortCode;
+    document.getElementById('hdrName').textContent = SITE_CONFIG.name;
+    document.getElementById('hdrAddr').textContent = SITE_CONFIG.address;
+    document.getElementById('hdrRating').textContent = `★ ${SITE_CONFIG.rating} Яндекс.Карты`;
+    const hdrPhone = document.getElementById('hdrPhone');
+    hdrPhone.textContent = SITE_CONFIG.phoneDisplay;
+    hdrPhone.href = `tel:+${SITE_CONFIG.phoneClean}`;
+
+    document.getElementById('heroEyebrow').textContent = SITE_CONFIG.heroEyebrow;
+    document.getElementById('heroTitle').textContent = SITE_CONFIG.heroTitle;
+    document.getElementById('heroSub').textContent = SITE_CONFIG.heroSub;
+    document.getElementById('heroWa').href = `https://wa.me/${SITE_CONFIG.phoneClean}`;
+
+    document.getElementById('telRating').textContent = `★★★★★ ${SITE_CONFIG.rating}`;
+    document.getElementById('telStatus').textContent = SITE_CONFIG.telemetryStatus;
+    document.getElementById('telGrid').innerHTML = SITE_CONFIG.telemetryMetrics.map(m =>
+      `<div class="tel-box"><div class="tel-val">${m.val}</div><div class="tel-lbl">${m.lbl}</div></div>`
+    ).join('');
+
+    const brandHtml = SITE_CONFIG.brands.map(b => `<span class="marquee-item">${b}</span>`).join('');
+    document.getElementById('marqueeTrack').innerHTML = brandHtml + brandHtml;
+
+    // Inspector
+    let activeZoneIdx = 0;
+    function renderZone(idx) {
+      activeZoneIdx = idx;
+      const z = SITE_CONFIG.inspector[idx];
+      document.getElementById('inspTitle').textContent = z.title;
+      document.getElementById('inspTime').textContent = z.time;
+      document.getElementById('inspPrice').textContent = z.price;
+      document.getElementById('inspList').innerHTML = z.items.map(i => `<li>${i}</li>`).join('');
+      document.querySelectorAll('.zone-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    document.getElementById('zoneList').innerHTML = SITE_CONFIG.inspector.map((z, i) =>
+      `<button type="button" class="zone-btn ${i===0?'active':''}" onclick="renderZone(${i})">${z.title} <span>→</span></button>`
+    ).join('');
+    renderZone(0);
+
+    // Bento
+    document.getElementById('bentoChatText').textContent = SITE_CONFIG.bentoChat;
+    SITE_CONFIG.bentoCards.forEach((c, i) => {
+      document.getElementById(`bento${i+1}`).innerHTML = `<div><h3>${c.title}</h3><p>${c.text}</p></div><div class="mono" style="color:var(--accent);font-weight:700;">${c.tag}</div>`;
+    });
+
+    // Prices
+    document.getElementById('priceTabs').innerHTML = SITE_CONFIG.categories.map((c, i) =>
+      `<button type="button" class="tab-btn ${i===0?'active':''}" onclick="filterPrices('${c.id}', this)">${c.label}</button>`
+    ).join('');
+    function renderPrices(cat) {
+      const list = SITE_CONFIG.services.filter(s => cat === 'all' || s.cat === cat);
+      document.getElementById('priceList').innerHTML = list.map(s => `
+        <div class="glass price-row">
+          <div><div class="price-name">${s.name}</div><div class="price-time">${s.time}</div></div>
+          <div class="price-right"><span class="price-val">${s.price}</span><button type="button" class="btn btn-secondary btn-sm" onclick="addToCalc('${s.name}')">+ В расчет</button></div>
+        </div>
+      `).join('');
+    }
+    function filterPrices(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPrices(cat);
+    }
+    renderPrices('all');
+
+    // Quiz
+    let selectedSymptom = SITE_CONFIG.symptoms[0];
+    document.getElementById('quizChips').innerHTML = SITE_CONFIG.symptoms.map((s, i) =>
+      `<button type="button" class="chip ${i===0?'active':''}" onclick="selectChip('${s}', this)">${s}</button>`
+    ).join('');
+    function selectChip(val, btn) {
+      selectedSymptom = val;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function addToCalc(name) {
+      selectedSymptom = name;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.textContent === name));
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+    function bookZone() { addToCalc(SITE_CONFIG.inspector[activeZoneIdx].title); }
+    function sendQuiz(ch) {
+      const car = document.getElementById('carModel').value.trim() || 'не указано';
+      const contact = document.getElementById('userContact').value.trim() || 'не указан';
+      const text = `Здравствуйте! Заявка в ${SITE_CONFIG.name}:%0A• Задача: ${encodeURIComponent(selectedSymptom)}%0A• Авто: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
+      window.open(ch === 'wa' ? `https://wa.me/${SITE_CONFIG.phoneClean}?text=${text}` : `https://t.me/+${SITE_CONFIG.phoneClean}`, '_blank');
+    }
+
+    // Location & Footer
+    document.getElementById('locSubtitle').textContent = `${SITE_CONFIG.address} • ${SITE_CONFIG.schedule}`;
+    document.getElementById('mapFrame').src = `https://yandex.ru/map-widget/v1/?oid=${SITE_CONFIG.oid}&ol=biz`;
+    const yandexUrl = `https://yandex.ru/maps/?oid=${SITE_CONFIG.oid}`;
+    document.getElementById('mapLink').href = yandexUrl;
+    document.getElementById('ftrMapLink').href = yandexUrl;
+    document.getElementById('contactInfo').innerHTML = `
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;">${SITE_CONFIG.name}</h3>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:8px;"><strong>Адрес:</strong> ${SITE_CONFIG.address}</p>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:8px;"><strong>График:</strong> ${SITE_CONFIG.schedule}</p>
+      <p style="font-size:14px;color:#CBD5E1;"><strong>Телефон:</strong> <a href="tel:+${SITE_CONFIG.phoneClean}" class="mono" style="color:var(--accent);">${SITE_CONFIG.phoneDisplay}</a></p>
+    `;
+    document.getElementById('ftrCol1').innerHTML = `
+      <h4>${SITE_CONFIG.name}</h4>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:6px;">${SITE_CONFIG.address}</p>
+      <p style="font-size:14px;color:#CBD5E1;margin-bottom:6px;">${SITE_CONFIG.schedule}</p>
+      <a href="tel:+${SITE_CONFIG.phoneClean}" class="mono" style="color:var(--accent);font-weight:700;">${SITE_CONFIG.phoneDisplay}</a>
+    `;
+    document.getElementById('policyText').innerHTML = `Настоящая Политика обработки персональных данных составлена в соответствии с 152-ФЗ «О персональных данных» для ${SITE_CONFIG.name} (${SITE_CONFIG.address}). Данные (имя, телефон, марка авто) используются исключительно для расчёта стоимости и записи на обслуживание и не передаются третьим лицам.`;
+
+    // Mobile bar
+    document.getElementById('mobCall').href = `tel:+${SITE_CONFIG.phoneClean}`;
+    document.getElementById('mobWa').href = `https://wa.me/${SITE_CONFIG.phoneClean}`;
+    document.getElementById('mobTg').href = `https://t.me/+${SITE_CONFIG.phoneClean}`;
+  </script>
+</body>
+</html>
