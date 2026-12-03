@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автотехцентр «Форсаж Авто» — Ново-Талицы | SGR, ТО, Шиномонтаж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #13161C;
+      --card-hover: #171B23;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(249, 115, 22, 0.45);
+      --accent: #F97316;
+      --accent-glow: rgba(249, 115, 22, 0.18);
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0B0D10;
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.28);
+    }
+    .btn-primary:hover { background: #FB923C; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 32px var(--accent-glow);
+      background: var(--card-hover);
+    }
+
+    /* 1. Sticky Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 13, 16, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 70px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #EA580C);
+      display: grid; place-items: center; color: #0B0D10; font-weight: 800; font-size: 16px;
+    }
+    .header-meta { display: none; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    @media (min-width: 960px) { .header-meta { display: flex; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text);
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+    }
+    .header-phone {
+      font-family: var(--mono); font-weight: 600; font-size: 14px;
+      padding: 9px 14px; border-radius: 10px;
+      background: rgba(249, 115, 22, 0.12); color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      white-space: nowrap;
+    }
+    .header-phone:hover { background: rgba(249, 115, 22, 0.2); }
+
+    /* 2. Hero Split */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 56px 0 64px;
+      background:
+        linear-gradient(180deg, rgba(11, 13, 16, 0.78) 0%, rgba(11, 13, 16, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.85fr; gap: 44px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.5vw, 48px); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 17px; color: #D1D5DB; max-width: 580px; margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Dashboard Card */
+    .dash-card { padding: 24px; background: rgba(19, 22, 28, 0.92); backdrop-filter: blur(12px); }
+    .dash-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .dash-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(249, 115, 22, 0.14); color: var(--accent);
+      font-family: var(--mono); font-weight: 700; font-size: 13px;
+    }
+    .dash-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .metric-box {
+      padding: 14px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    }
+    .metric-val { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--text); }
+    .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .dash-note {
+      font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Section */
+    section { padding: 64px 0; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* 3. Quiz Calculator */
+    .quiz-card { padding: 28px; }
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tag-btn {
+      padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 500;
+      background: rgba(255, 255, 255, 0.04); color: var(--text);
+      border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+    }
+    .tag-btn:hover { border-color: rgba(249, 115, 22, 0.4); }
+    .tag-btn.active {
+      background: rgba(249, 115, 22, 0.16); color: var(--accent);
+      border-color: var(--accent);
+    }
+    .quiz-fields {
+      display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px;
+    }
+    @media (min-width: 768px) { .quiz-fields { grid-template-columns: 1fr 1fr; } }
+    .input {
+      width: 100%; padding: 13px 16px; border-radius: 10px;
+      background: #0B0D10; border: 1px solid var(--border);
+      color: var(--text); font-family: var(--sans); font-size: 15px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .input:focus { border-color: var(--accent); }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* 4. Bento Grid */
+    .bento-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .bento-grid { grid-template-columns: 1.35fr 1fr 1fr; }
+      .bento-large { grid-row: span 2; }
+    }
+    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .bento-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .bento-card p { font-size: 14px; color: var(--muted); }
+    .chat-mock {
+      background: #0B0D10; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .chat-bubble {
+      background: #1B2028; border-radius: 12px; padding: 12px; font-size: 13px; margin-bottom: 8px;
+    }
+    .chat-img {
+      width: 100%; height: 140px; object-fit: cover; border-radius: 9px; margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+    .chat-time { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; }
+
+    /* 5. Price List */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+    .price-list { display: flex; flex-direction: column; gap: 10px; }
+    .price-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 18px 20px;
+    }
+    .price-info { flex: 1 1 280px; }
+    .price-name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+    .price-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .price-right { display: flex; align-items: center; gap: 16px; }
+    .price-val { font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* 6. Reviews & Map */
+    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 900px) { .loc-grid { grid-template-columns: 1fr 1.15fr; } }
+    .reviews-col { display: flex; flex-direction: column; gap: 14px; }
+    .review-card { padding: 20px; }
+    .review-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .review-stars { color: var(--accent); font-family: var(--mono); }
+    .map-card { overflow: hidden; display: flex; flex-direction: column; }
+    .map-frame { width: 100%; height: 320px; border: 0; filter: invert(90%) hue-rotate(180deg) contrast(92%); }
+    .map-footer { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+
+    /* 7. Mobile Sticky Bar */
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 10px 12px; background: rgba(11, 13, 16, 0.94);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .mobile-bar a {
+      text-align: center; padding: 10px 6px; border-radius: 9px;
+      font-size: 13px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+    }
+    .mobile-bar a.call { background: var(--accent); color: #0B0D10; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">ФА</span>
+        <span>Форсаж Авто</span>
+      </a>
+      <div class="header-meta">
+        <span class="badge">с. Ново-Талицы, ул. Радужная, с1</span>
+        <span class="badge"><span class="dot-live"></span>Открыто • Запись на сегодня</span>
+      </div>
+      <a href="tel:+79022425012" class="header-phone">+7 (902) 242-50-12</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Автотехцентр • Ново-Талицы</div>
+        <h1>Ремонт подвески и&nbsp;восстановление шаровых опор SGR с&nbsp;экономией до&nbsp;<span class="mono">60%</span></h1>
+        <p class="hero-sub">
+          Более 10 лет опыта. Собственный склад автозапчастей при сервисе, шиномонтаж и обслуживание легковых иномарок, ВАЗ и коммерческого транспорта.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость ремонта</a>
+          <a href="https://wa.me/79022425012" target="_blank" rel="noopener" class="btn btn-secondary">Написать в WhatsApp</a>
+          <a href="https://t.me/+79022425012" target="_blank" rel="noopener" class="btn btn-secondary">Telegram</a>
+        </div>
+      </div>
+
+      <div class="card dash-card">
+        <div class="dash-top">
+          <span class="dash-title">Приборная панель сервиса</span>
+          <span class="rating-pill">★ 4.9 Яндекс.Карты</span>
+        </div>
+        <div class="dash-metrics">
+          <div class="metric-box">
+            <div class="metric-val">10+ лет</div>
+            <div class="metric-lbl">опыта работы</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">~30 мин</div>
+            <div class="metric-lbl">диагностика</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">до 60%</div>
+            <div class="metric-lbl">экономия SGR</div>
+          </div>
+        </div>
+        <div class="dash-note">
+          <span class="dot-live"></span>
+          <span>Ост. Совхоз Тепличный • Запчасти в наличии на месте</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Quiz Calculator -->
+  <section id="calculator">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Рассчитать стоимость и записаться</h2>
+        <p>Выберите симптом или услугу — мы подготовим точное сообщение мастеру</p>
+      </div>
+      <div class="card quiz-card">
+        <div class="tags-wrap" id="symptomTags">
+          <button type="button" class="tag-btn active" data-tag="Стук в подвеске">Стук в подвеске</button>
+          <button type="button" class="tag-btn" data-tag="Восстановление шаровых SGR">Восстановление шаровых SGR</button>
+          <button type="button" class="tag-btn" data-tag="Плановое ТО">Плановое ТО</button>
+          <button type="button" class="tag-btn" data-tag="Шиномонтаж и балансировка">Шиномонтаж</button>
+          <button type="button" class="tag-btn" data-tag="Проблемы с КПП/ДВС">Проблемы с КПП/ДВС</button>
+          <button type="button" class="tag-btn" data-tag="Тормозная система">Тормозная система</button>
+          <button type="button" class="tag-btn" data-tag="Свой вариант">Свой вариант</button>
+        </div>
+        <div class="quiz-fields">
+          <input type="text" id="carInput" class="input" placeholder="Марка и модель авто (например, Kia Rio / Lada Vesta)" />
+          <input type="text" id="contactInput" class="input" placeholder="Ваш телефон или имя для связи" />
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" onclick="sendQuiz('wa')">Отправить в WhatsApp</button>
+          <button type="button" class="btn btn-secondary" onclick="sendQuiz('tg')">Отправить в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bento Grid -->
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Почему нам доверяют автомобиль</h2>
+        <p>Прозрачный сервис без навязанных услуг и лишних поездок за деталями</p>
+      </div>
+      <div class="bento-grid">
+        <div class="card bento-card bento-large">
+          <div>
+            <h3>Фото и видео с подъемника до замены</h3>
+            <p>Присылаем отчёт неисправности в мессенджер до начала работ — вы сами видите состояние детали.</p>
+          </div>
+          <div class="chat-mock">
+            <img class="chat-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80" alt="Диагностика на подъемнике" />
+            <div class="chat-bubble">
+              Здравствуйте! Посмотрели подвеску: люфт правой шаровой, остальное в норме. Можем восстановить на станке SGR за <span class="mono">2 000 ₽</span> (~45 мин). Делаем?
+            </div>
+            <div class="chat-time">Мастер-приёмщик • 14:12</div>
+          </div>
+        </div>
+
+        <div class="card bento-card">
+          <div>
+            <h3>Станок SGR</h3>
+            <p>Профессиональное восстановление шаровых опор без покупки дорогого рычага в сборе.</p>
+          </div>
+          <div class="mono" style="color: var(--accent); font-weight: 700;">2 000 ₽ • ~45 мин</div>
+        </div>
+
+        <div class="card bento-card">
+          <div>
+            <h3>Свой магазин запчастей</h3>
+            <p>Подбор и продажа деталей со своего склада при сервисе — по ценам магазина.</p>
+          </div>
+          <div class="mono" style="color: var(--accent); font-weight: 700;">~15 мин подбор</div>
+        </div>
+
+        <div class="card bento-card">
+          <div>
+            <h3>Честная смета до ремонта</h3>
+            <p>Фиксируем стоимость и сроки до начала работ. Без скрытых доплат.</p>
+          </div>
+          <div class="mono" style="color: var(--muted);">Иномарки • ВАЗ • Коммерция</div>
+        </div>
+
+        <div class="card bento-card">
+          <div>
+            <h3>Гарантия на работы</h3>
+            <p>Отвечаем за результат по каждому узлу: от экспресс-ТО до ремонта ДВС и КПП.</p>
+          </div>
+          <div class="mono" style="color: var(--muted);">Опыт 10+ лет</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Price List with Tabs -->
+  <section id="prices">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Прайс-лист и тайминги</h2>
+        <p>Нажмите «Выбрать», чтобы подставить услугу в заявку</p>
+      </div>
+      <div class="tabs" id="priceTabs">
+        <button type="button" class="tab-btn active" data-cat="all">Все услуги</button>
+        <button type="button" class="tab-btn" data-cat="suspension">Подвеска и SGR</button>
+        <button type="button" class="tab-btn" data-cat="engine">ТО и ДВС/КПП</button>
+        <button type="button" class="tab-btn" data-cat="tires">Шиномонтаж и запчасти</button>
+      </div>
+      <div class="price-list" id="priceList">
+        <div class="card price-row" data-cat="suspension">
+          <div class="price-info">
+            <div class="price-name">Восстановление шаровых опор на станке (SGR)</div>
+            <div class="price-time">~45 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">2 000 ₽</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Восстановление шаровых опор (SGR)')">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="card price-row" data-cat="suspension">
+          <div class="price-info">
+            <div class="price-name">Диагностика подвески и ходовой части</div>
+            <div class="price-time">~30 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">от 700 ₽</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Диагностика подвески и ходовой части')">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="card price-row" data-cat="engine">
+          <div class="price-info">
+            <div class="price-name">Экспресс-замена масла и фильтров (ТО)</div>
+            <div class="price-time">~40 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">от 800 ₽</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Экспресс-замена масла и фильтров (ТО)')">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="card price-row" data-cat="tires">
+          <div class="price-info">
+            <div class="price-name">Сезонный шиномонтаж и балансировка</div>
+            <div class="price-time">~40 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">от 1 400 ₽</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Сезонный шиномонтаж и балансировка')">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="card price-row" data-cat="engine">
+          <div class="price-info">
+            <div class="price-name">Ремонт двигателя, КПП и тормозной системы</div>
+            <div class="price-time">~120 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">по прайсу</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Ремонт двигателя, КПП и тормозной системы')">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="card price-row" data-cat="tires">
+          <div class="price-info">
+            <div class="price-name">Подбор и продажа автозапчастей со своего склада</div>
+            <div class="price-time">~15 мин</div>
+          </div>
+          <div class="price-right">
+            <span class="price-val">цены магазина</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectService('Подбор и продажа автозапчастей')">Выбрать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Reviews & Location -->
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Отзывы и расположение</h2>
+        <p>Ивановская обл., с. Ново-Талицы, ул. Радужная, с1 (ост. Совхоз Тепличный)</p>
+      </div>
+      <div class="loc-grid">
+        <div class="reviews-col">
+          <div class="card review-card">
+            <div class="review-head">
+              <strong>Алексей М.</strong>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted);">Восстанавливал шаровую по SGR на кроссовере — сэкономил больше половины стоимости нового рычага. Сделали за 45 минут, всё показали на подъемнике.</p>
+          </div>
+          <div class="card review-card">
+            <div class="review-head">
+              <strong>Дмитрий К.</strong>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted);">Удобно, что свой магазин запчастей прямо в сервисе. Приехал на ТО и замену колодок — всё оказалось в наличии, не пришлось ждать доставку.</p>
+          </div>
+          <div class="card review-card">
+            <div class="review-head">
+              <strong>Сергей В.</strong>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted);">Переобувался на зиму и делал диагностику ходовой. Быстро, без очередей по записи, адекватные цены.</p>
+          </div>
+        </div>
+
+        <div class="card map-card">
+          <iframe
+            class="map-frame"
+            src="https://yandex.ru/map-widget/v1/?oid=105771145717"
+            loading="lazy"
+            title="Карта проезда Автотехцентр Форсаж Авто"
+          ></iframe>
+          <div class="map-footer">
+            <span style="font-size: 13px; color: var(--muted);">ул. Радужная, с1 • ост. Совхоз Тепличный</span>
+            <a href="https://yandex.ru/maps/?oid=105771145717" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Построить маршрут</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Mobile Sticky Action Bar -->
+  <nav class="mobile-bar">
+    <a href="tel:+79022425012" class="call">Позвонить</a>
+    <a href="https://wa.me/79022425012" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://t.me/+79022425012" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+
+  <script>
+    let selectedTag = 'Стук в подвеске';
+    const tagButtons = document.querySelectorAll('#symptomTags .tag-btn');
+
+    tagButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tagButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTag = btn.dataset.tag;
+      });
+    });
+
+    function selectService(serviceName) {
+      selectedTag = serviceName;
+      tagButtons.forEach(b => b.classList.remove('active'));
+      const match = Array.from(tagButtons).find(b => b.dataset.tag === serviceName);
+      if (match) match.classList.add('active');
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendQuiz(channel) {
+      const car = document.getElementById('carInput').value.trim() || 'не указано';
+      const contact = document.getElementById('contactInput').value.trim() || 'не указан';
+      const text = `Здравствуйте! Заявка в Форсаж Авто:%0A• Проблема/услуга: ${encodeURIComponent(selectedTag)}%0A• Автомобиль: ${encodeURIComponent(car)}%0A• Контакт: ${encodeURIComponent(contact)}`;
+      if (channel === 'wa') {
+        window.open(`https://wa.me/79022425012?text=${text}`, '_blank');
+      } else {
+        window.open(`https://t.me/+79022425012`, '_blank');
+      }
+    }
+
+    const tabBtns = document.querySelectorAll('#priceTabs .tab-btn');
+    const priceRows = document.querySelectorAll('#priceList .price-row');
+    tabBtns.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabBtns.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.cat;
+        priceRows.forEach(row => {
+          row.style.display = (cat === 'all' || row.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
